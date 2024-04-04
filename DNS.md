@@ -96,6 +96,6 @@ Pour activer DNSSEC pour la zone l1-2.ephec-ti.be, nous avons généré un DS re
 
 Le DS record pour la zone l1-2.ephec-ti.be est le suivant :
 
-   l1-2.ephec-ti.be. IN DS 34851 13 2 2BA3BCD9DE0507D7A9DEEA0A4CD009B11A9DA8BA84C7587919B80A098371D021
+    l1-2.ephec-ti.be. IN DS 34851 13 2 2BA3BCD9DE0507D7A9DEEA0A4CD009B11A9DA8BA84C7587919B80A098371D021
 
 Obtenu avec la commande dnssec-dsfromkey avec la key se trouvant dans le répertoire /var/cache/bind 
