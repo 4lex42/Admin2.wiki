@@ -11,31 +11,28 @@ Pour démarrer un container Bind9 pour un serveur autoritaire, utilisation de la
 
 Mappe les ports DNS du container sur les ports 53 du VPS.
 
-# named.conf
+# Configuration named.conf
 
-    options {
-        directory "/var/cache/bind";  répertoire BIND pour le cache
-        // version statement for security to avoid hacking known weaknesses
-        // if the real version number is revealed
-        version "not currently available"; Masque la version réelle de BIND
-        allow-query { any; }; nimporte qui peut faire des requêtes DNS à ce serveur
-        allow-query-cache { none; }; Désactive la mise en cache des réponses DNS
-        recursion no;  servir que les enregistrements pour lesquels il est autoritaire
-    };
+        ;
+    ; Fichier de zone pour l1-2.ephec-ti.be
+    ;
+    $ORIGIN l1-2.ephec-ti.be.
+    $TTL 86400	; 1d
+    @       IN      SOA     ns.l1-2.ephec-ti.be. admin.l1-2.ephec-ti.be. (
+                            2001062511	    ; Serial
+                            21600	    ; Refresh (6h)
+                            900		    ; Retry (15min)
+                            604800	    ; Expire (1w)
+                            86400	    ; Minimum TTL (1d)
+                            )
 
-    zone "l1-2.ephec-ti.be." {
+    ; Définition des serveurs de noms
+    @       IN      NS      ns.l1-2.ephec-ti.be.
 
-        type master;
-
-        file "/etc/bind/l1-2.zone"; fichier contenant les enregistrements DNS
-
-        allow-transfer { none; }; permet pas à d'autres serveurs de copier la zone
-
-        dnssec-policy default; politique DNSSEC par défaut
-
-        inline-signing yes; signe automatiquement les enregistrements de cette zone
-
-    };
+    ; Définition des enregistrements A
+    ns      IN      A       54.37.12.14
+    www     IN      CNAME   ns
+    blog    IN      CNAME   ns
 
 
 ## Test avec dig
@@ -48,7 +45,7 @@ dig @localhost www.google.com ne donne pas la même réponse que l'étape préc�
     ;; ->>HEADER<<- opcode: QUERY, status: REFUSED, id: 46372
     ;; flags: qr rd; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
 
-# l1-2.zone
+# Configuration l1-2.zone
 
     ;
     ; Fichier de zone pour l1-2.ephec-ti.be
