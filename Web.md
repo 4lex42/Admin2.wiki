@@ -36,6 +36,15 @@ http {
             index           index.html;
             root            /var/www/html/blog/;
         }
+        server {
+            listen          80;
+            server_name     www.l1-2.ephec-ti.be.;
+            return 301 https://$host$request_uri;
+        }
+        server {
+            listen          443 ssl;
+            server_name     www.l1-2.ephec-ti.be.;
+            # emplacement de la clé privée et du certificat
 }
 ```
 
