@@ -87,3 +87,15 @@ dig @localhost www.l1-2.ephec-ti.be donne une réponse correcte:
 Vérifier les fichiers de configuration et de zone avec named-checkconf et named-checkzone.
 Si le processus Bind n’a pas démarré, le faire manuellement avec bind -g -u bind.
 Consulter les logs depuis docker logs dns.
+
+# Configuration DS
+
+Pour renforcer la sécurité et l'authenticité des enregistrements DNS de la zone l1-2.ephec-ti.be, nous avons implémenté DNSSEC.
+Enregistrement DS pour la zone parente.
+Pour activer DNSSEC pour la zone l1-2.ephec-ti.be, nous avons généré un DS record qui doit être ajouté à la zone parente, dans ce cas, ephec-ti.be
+
+Le DS record pour la zone l1-2.ephec-ti.be est le suivant :
+
+    l1-2.ephec-ti.be. IN DS 46629 13 2 D4E9AAB99F53F5738DD067F30F6E6524BCFB8BAA81EBA4E25FBCAB78ABB61B3C
+
+Obtenu avec la commande dnssec-dsfromkey avec la key se trouvant dans le répertoire /var/cache/bind 
