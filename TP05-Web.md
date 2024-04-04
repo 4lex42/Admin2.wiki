@@ -1,1 +1,1 @@
-Web
+Ce wiki contient des instructions pour la configuration et l'implémentation des services Web
