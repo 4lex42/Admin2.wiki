@@ -51,28 +51,28 @@ dig @localhost www.google.com ne donne pas la même réponse que l'étape préc�
     ;; flags: qr rd; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
 
 # Configuration l1-2.zone
-
+```
     ;
-    ; Fichier de zone pour l1-2.ephec-ti.be
-    ;
-    $ORIGIN l1-2.ephec-ti.be.
-    $TTL 86400	; 1d
-    @       IN      SOA     ns.l1-2.ephec-ti.be. admin.l1-2.ephec-ti.be. (
-                            2001062511	    ; Serial
-                            21600	    ; Refresh (6h)
-                            900		    ; Retry (15min)
-                            604800	    ; Expire (1w)
-                            86400	    ; Minimum TTL (1d)
-                            )
+; Fichier de zone pour l1-2.ephec-ti.be
+;
+$TTL 1h
+@       IN      SOA     ns.l1-2.ephec-ti.be. admin.l1-2.ephec-ti.be. (
+                        2024031601      ; Serial
+                        3h              ; Refresh
+                        1h              ; Retry
+                        1w              ; Expire
+                        1h              ; Minimum TTL
+                        )
 
-    ; Définition des serveurs de noms
-    @       IN      NS      ns.l1-2.ephec-ti.be.
+; Définition des serveurs de noms
+@       IN      NS      ns.l1-2.ephec-ti.be.
 
-    ; Définition des enregistrements A
-    ns      IN      A       54.37.12.14
-    www     IN      CNAME   ns
-    blog    IN      CNAME   ns
-
+; Définition des enregistrements A
+ns      IN      A       54.37.12.14
+www     IN      CNAME   ns
+blog    IN      CNAME   ns
+github  IN      CNAME   https://github.com/4lex42/Admin2/
+```
 ## Test avec dig
 dig @localhost www.l1-2.ephec-ti.be donne une réponse correcte:
 
