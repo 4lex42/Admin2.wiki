@@ -13,7 +13,31 @@ Mappe les ports DNS du container sur les ports 53 du VPS.
 
 # Configuration named.conf
 
-    
+    // This is the primary configuration file for the BIND DNS server named.
+    //
+    // Please read /usr/share/doc/bind9/README.Debian for information on the
+    // structure of BIND configuration files in Debian, *BEFORE* you customize
+    // this configuration file.
+    //
+    // If you are just adding zones, please do that in /etc/bind/named.conf.local
+
+    options {
+      directory "/var/cache/bind";
+      // version statement for security to avoid hacking known weaknesses
+      // if the real version number is revealed
+      version "not currently available";
+      allow-query { any; };
+      allow-query-cache { none; };
+      recursion no;
+    };
+
+    zone "l1-2.ephec-ti.be." {
+            type master;
+            file "/etc/bind/l1-2.zone";
+            allow-transfer { none; };
+            dnssec-policy default;
+            inline-signing yes;
+    };
 
 
 ## Test avec dig
