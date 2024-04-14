@@ -1,7 +1,7 @@
 # Configuration DNS
 ## Record MX et Record A
         IN    MX    10    mail.l1-2.ephec-ti.be.
-mail    IN    A     [IP]
+    mail    IN    A     [IP]
 
 # Vérification de la config DNS du serveur mail
 dig mail.l1-2.ephec-ti.be
