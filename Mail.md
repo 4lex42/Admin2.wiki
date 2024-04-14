@@ -1,1 +1,4 @@
-Ceci est le wiki du TP7
+# Vérification de la config DNS du serveur mail
+dig mail.l1-2.ephec-ti.be
+![Capture d'écran 2024-04-14 232757](https://github.com/4lex42/Admin2/assets/147057159/84bb3787-c5f4-4602-908f-efa0b208c654)
+Conclusion: 1 Answer, la configuration DNS du serveur mail est fonctionnelle
