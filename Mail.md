@@ -17,3 +17,5 @@ Conclusion: 1 Answer, la configuration DNS du serveur mail est fonctionnelle
     docker exec -it mail setup alias add postmaster@l1-2.ephec-ti.be user@l1-2.ephec-ti.be
 ## Génerer une signature DKIM
     docker exec -it mail setup config dkim
+Les clés sont repertoriées dans le fichier /docker-data/dms/config/opendkim.
+Le RR TXT se trouve dans le fichier de zone DNS.
