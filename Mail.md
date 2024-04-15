@@ -18,4 +18,10 @@ Conclusion: 1 Answer, la configuration DNS du serveur mail est fonctionnelle
 ## Génerer une signature DKIM
     docker exec -it mail setup config dkim
 Les clés sont repertoriées dans le fichier /docker-data/dms/config/opendkim.
+
 Le RR TXT se trouve dans le fichier de zone DNS.
+
+## Filtrage de spam
+dans le fichier mailserver configurer la variable suivante à 1
+
+    ENABLE_SPAMASSASSIN = 1
