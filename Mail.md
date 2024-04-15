@@ -13,3 +13,7 @@ Conclusion: 1 Answer, la configuration DNS du serveur mail est fonctionnelle
 # Configuration adresse mail
 ## Creation d'une adresse mail
     docker exec -it setup email add user@l1-2.ephec-ti.be
+## Ajout d'un alias à une adresse mail
+    docker exec -it mail setup alias add postmaster@l1-2.ephec-ti.be user@l1-2.ephec-ti.be
+## Génerer une signature DKIM
+    docker exec -it mail setup config dkim
