@@ -33,6 +33,7 @@ Il y a également une menace des accès, c'est à dire lorsque l'attaquant cherc
 |---|--------|-------------|--------|--------|--------------|
 | 1 | Empoisonnement du cache | Faible | Moyen | Moyen | DNSSEC |
 | 2 | Usurpation du DNS | Faible | Moyen | Moyen | DNSSEC |
+| 3 | DDOS | Faible | Fort | Moyen | Désactiver DNS récursif |
 
 ## Web
 | # | Menace | Probabilité | Impact | Risque | Contre-mesure |
