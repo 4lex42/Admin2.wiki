@@ -28,6 +28,25 @@ Il y a également une menace des accès, c'est à dire lorsque l'attaquant cherc
 - Le DNS : Le DNS à une vulnérabilité appelée cache poisoning. Ca consiste à altérer les enregistrements de cache d'un serveur DNS avec de fausses information, entrainant le détournement de trafic web vers des sites malveillants. Le DNS est également sensible au DDOS, rendant ainsi les service DNS inaccessibles pour les utilisateurs.
 
 # Évaluation des risques
+## DNS
+| # | Menace | Probabilité | Impact | Risque | Contre-mesure |
+|---|--------|-------------|--------|--------|--------------|
+| 1 | Empoisonnement du cache | Faible | Moyen | Moyen | DNSSEC |
+| 2 | Usurpation du DNS | Faible | Moyen | Moyen | DNSSEC |
+
+## Web
+| # | Menace | Probabilité | Impact | Risque | Contre-mesure |
+|---|--------|-------------|--------|--------|--------------|
+| 1 | Injection SQL | Faible | Fort | Moyen | Sécuriser les champs de requêtes |
+| 2 | DDOS | Faible | Fort | Moyen | Backup des sites |
+
+## Mail
+| # | Menace | Probabilité | Impact | Risque | Contre-mesure |
+|---|--------|-------------|--------|--------|--------------|
+| 1 | Man in the Middle | Moyen | Moyen | Moyen | TLS/SSL et S/MIME |
+| 2 | Phishing | Moyen | Faible | Moyen | DKIM et DMARC |
+| 3 | Spam | Fort | Faible | Moyen | SPF |
+
 
 # Contre-mesures
 ## hôte Docker
