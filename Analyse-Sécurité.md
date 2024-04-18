@@ -30,6 +30,56 @@ Il y a également une menace des accès, c'est à dire lorsque l'attaquant cherc
 # Évaluation des risques
 
 # Contre-mesures
+## hôte Docker
+
+## DNS
+### DNSSEC
+Il ajoute une couche de sécurité supplémentaire en validant les réponses DNS à l'aide de signatures numériques. Pour ce faire, signer la zone avec des clés cryptographiques. Les résolveurs vérifieront ensuite ces signatures.
+
+
+## WEB
+### HTTPS
+Le navigateur et le serveur web échangent des données cryptées à l'aide du protocole TLS. TLS est un certificat numérique qui permet de crypter les données. De plus si HTTPS n'est pas configuré, cela affichera un avertissement de sécurité aux visiteurs ce qui réduira le traffic et pénalisera le site au niveau des résultats de recherche.
+
+### Moindre Privilège
+Réduire le privilège d'un service afin que ce service puisse fonctionner avec seulement les privilèges nécessaires. Cela permet d'éviter qu'un service compromis permette d'exploiter le serveur. 
+
+### Backup
+Sauvegarder régulièrement l'état du site permet de rétablir l'état du site en cas d'attaques ou de perte des données.
+
+### Pare-feu
+Contrôle du traffic du serveur, les connexions non autorisées seront bloquées ce qui réduira l'exposition aux attaques.
+
+### Mises à jour
+Mettre à jour les services liés au serveur web afin d'avoir les dernières versions.
+
+
+## Mail
+### Man in the Middle
+Utiliser les versions récentes de SSL/TLS. Sécuriser le serveur avec un certificat SSL et obtenir un certificat S/MIME afin de fournir un cryptage et des signatures numériques pour garantir la confidentialité, l'intégrité et l'authenticité des courriers.
+
+### DKIM
+Ajout d'une signature cryptée dans l'en tête des courriels qui va permettre aux destinataires de vérifier que le courriel provient de notre domaine et qu'il n'a pas été altéré pendant la transmission.
+
+### Phishing
+Mettre en place des contrôles afin de confirmer qui envoie quoi.
+Configurer DKIM pour avoir une signature cryptée dans l'en tête des courriels qui va permettre aux destinataires de vérifier que le courriel provient de notre domaine et qu'il n'a pas été altéré pendant la transmission.
+
+Configurer DMARC pour vérifier que le domaine de l'expéditeur est le sien et n'a pas été usurpée. DMARC utilise SPF et DKIM pour valider l'authenticité des courriels et DMARC permet aussi de mettre en place une politique de validation. La politique peut être: none,
+quarantine ou reject.
+
+### Spam
+Filtrage de contenu pour bloquer les courriels et les expéditeurs considérés comme spam. Mettre à jour les filtres de spam.
+Configurer SPF pour authentifier les courriels et empêcher les spammeurs d'envoyer des courriels au nom de domaine.
+
+### Les personnes
+Apprendre aux personnes à repérer les tentatives de phishing et de signaler les courriers dangereux. Mettre en place des simulations qui imitent des scénarios réels pour évaluer les niveaux de sensibilisation des personnes. Mettre à jour la formation des personnes selon les tendances, nouveautés. 
+
+### Audits
+Vérifier périodiquement les points suivants:
+- les contrôles d'accès aux données sensibles du courriel en examinant les autorisations des utilisateurs
+- les configurations sont dans les dernières versions
+- les logs afin de détecter les modifications ou suppressions non autorisées.
 
 # Prévention et Réaction
 
