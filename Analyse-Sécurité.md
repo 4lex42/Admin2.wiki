@@ -45,7 +45,7 @@ Il y a également une menace des accès, c'est à dire lorsque l'attaquant cherc
 | # | Menace | Probabilité | Impact | Risque | Contre-mesure |
 |---|--------|-------------|--------|--------|--------------|
 | 1 | Man in the Middle | Moyen | Moyen | Moyen | TLS/SSL et S/MIME |
-| 2 | Phishing | Moyen | Faible | Moyen | DKIM et DMARC |
+| 2 | Phishing | Moyen | Fort | Fort | DKIM et DMARC |
 | 3 | Spam | Fort | Faible | Moyen | SPF |
 
 
