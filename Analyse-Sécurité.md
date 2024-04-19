@@ -140,3 +140,6 @@ Pour une gestion efficace des incidents de sécurité, deux métriques clés son
 - **RPO (Recovery Point Objective) :** Il s'agit de la durée maximale admissible de perte de données lors d'une panne, ce qui oriente la définition des politiques de sauvegarde.
   
 - **RTO (Recovery Time Objective) :** C'est la durée maximale acceptable d'indisponibilité d'un système informatique. Elle englobe la détection, l'analyse, la réaction et la mise en œuvre des plans de secours jusqu'à la restauration complète des services.
+
+# Amélioration continue
+//
