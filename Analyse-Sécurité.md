@@ -1,4 +1,4 @@
-![schema_reseau](https://github.com/4lex42/Admin2/assets/147057159/333d56a3-b3d6-4a81-b6bb-ec1e719df804)
+![Diagramme de sécurité de réseau](https://github.com/4lex42/Admin2/assets/147057159/433fecee-c7ad-46a5-ab9d-4bc703cd2501)
 
 
 # Biens à protéger
