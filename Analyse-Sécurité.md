@@ -3,34 +3,33 @@
 
 # Biens à protéger
 
-Voici les infrastructures à protégés dans le réseaux:
+Voici les infrastructures à protéger dans le réseau :
 
-- La Base de donnée (MariaDB) : La base de données est souvent le plus important dans une entreprise. En effet, elle contient toutes les données privées de l'entreprise comme les informations clients, les transactions financières, les données de produits, etc. C'est un point essentiel à protégé car le  moindre problème tel que un vol ou une perte de données peut avoir de graves répercutions sur l'entreprise et sur les clients.
+- La base de données (MariaDB) : La base de données est souvent la plus importante dans une entreprise. En effet, elle contient toutes les données privées de l'entreprise comme les informations clients, les transactions financières, les données de produits, etc. C'est un point essentiel à protéger car le moindre problème tel qu'un vol ou une perte de données peut avoir de graves répercussions sur l'entreprise et sur les clients.
 
-- Le serveur Web (Nginx) : Le serveur web est très important car il est utiliser pour héberger des sites et applications. Il permet ainsi une liaison entre l'entreprise et le client, garantissant la disponibilité des services. (Nginx est réputé pour sa fiabilité à gérer des charges élevées de manière efficace.)
+- Le serveur Web (Nginx) : Le serveur web est très important car il est utilisé pour héberger des sites et applications. Il permet ainsi une liaison entre l'entreprise et le client, garantissant la disponibilité des services. (Nginx est réputé pour sa fiabilité à gérer des charges élevées de manière efficace.)
 
-- Le Service PHP : PHP prend en charge le contenu dynamique des pages web et est essentiel dans l'utilisation du site par les clients.  Un service PHP doit être stable et sécurisé pour exécuter des applications web complexes.
+- Le service PHP : PHP prend en charge le contenu dynamique des pages web et est essentiel dans l'utilisation du site par les clients. Un service PHP doit être stable et sécurisé pour exécuter des applications web complexes.
 
-- Le Serveur Mail (Postfix) : Le serveur mail gère la communication électronique, ce qui est un des point principaux d'une entreprise. Il faut donc le sécurisé suffisamment pour ne pas mener à des pertes d'informations essentielles.
+- Le serveur Mail (Postfix) : Le serveur mail gère la communication électronique, ce qui est l'un des points principaux d'une entreprise. Il faut donc le sécuriser suffisamment pour ne pas mener à des pertes d'informations essentielles.
 
-- Le DNS (Bind9) : Le DNS est important pour la résolution des nom de domaines en adresses IP mais a moins de conséquence sur les données importantes en cas de défaillance.
+- Le DNS (Bind9) : Le DNS est important pour la résolution des noms de domaine en adresses IP mais a moins de conséquences sur les données importantes en cas de défaillance.
 
 # Vulnérabitilités et Menaces
 
-Voici les menaces possibles pour chaque biens du réseau. 
+Voici les menaces possibles pour chaque bien du réseau :
 
-- Le VPS : Le VPS peut être sujet à des attaques venant de personnes malveillantes. C'est pour cette raison que notre VPS contient des clés RSA à la place d'un mot de passe car on a désactivé le mot de passe pour la  connexion ssh. Cela réduit les risques d'un attaque par brute force car seul les utilisateurs en possession d'une clé privée peux y entrer. Malgré tout, il y a toujours des risque que l'on perde la clé privée.
+- Le VPS : Le VPS peut être sujet à des attaques de personnes malveillantes. C'est pour cette raison que notre VPS contient des clés RSA à la place d'un mot de passe car nous avons désactivé le mot de passe pour la connexion SSH. Cela réduit les risques d'une attaque par force brute car seuls les utilisateurs en possession d'une clé privée peuvent y accéder. Malgré tout, il y a toujours un risque de perte de la clé privée.
 
-- La Base de données : La base de données peut subir des menaces venant de l'extérieur. Une de ses principales menaces est l'injection SQL. Ça consiste à exploiter les failles de sécurité des applications web pour injecter du code SQL malveillant. Cela peut leur permettre d'accéder, modifier ou supprimer des données.
-Il y a également une menace des accès, c'est à dire lorsque l'attaquant cherche à obtenir les accès à la base de données. C'est pour cette raison qu'il faut donner les accès minimum possible aux utilisateurs. Enfin, il y a une possibilité d'attaque par déni de service en submergeant les ressources du serveur avec un trafic illégitime.
+- La base de données : La base de données peut subir des menaces de l'extérieur. Une de ses principales menaces est l'injection SQL. Cela consiste à exploiter les failles de sécurité des applications web pour injecter du code SQL malveillant, ce qui peut permettre aux attaquants d'accéder, de modifier ou de supprimer des données. Il y a également une menace d'accès lorsque l'attaquant cherche à obtenir les accès à la base de données. C'est pour cette raison qu'il faut accorder les accès les plus restreints possibles aux utilisateurs. Enfin, il y a une possibilité d'attaque par déni de service en submergeant les ressources du serveur avec un trafic illégitime.
 
-- Le serveur web : Le serveur web peut être sujet à des attaques si il n'est pas protégé, c'est pour cela qu'on doit le chiffrer en HTTPS grâce à un chiffrement TLS qui permet de garantir la sécurité des information lors du passage par le site.
+- Le serveur web : Le serveur web peut être sujet à des attaques s'il n'est pas protégé, c'est pourquoi nous devons le chiffrer en HTTPS grâce à un chiffrement TLS qui permet de garantir la sécurité des informations lors du passage par le site.
 
-- Le service PHP : Le service PHP peut être sensible aux failles de sécurité des sessions. En effet, si le service PHP n'est pas assez sécurisé, l'attaquant aura la possibilité de voler des identifiants de session.
+- Le service PHP : Le service PHP peut être sensible aux failles de sécurité des sessions. En effet, si le service PHP n'est pas suffisamment sécurisé, l'attaquant pourrait voler des identifiants de session.
 
-- Le serveur mail : Les serveurs web ont beaucoup de vulnérabilitées utilisables par les personnes malveillantes. Ils existe le spam et le pishing qui ciblent la messagerie en envoyant des e-mails frauduleux depuis des serveurs compromis. Il existe également les attaques spoofing qui consistent à falsifier les en-têtes d'e-mails pour faire croire qu'ils viennent d'une source sans danger. Cela est utiliser pour contourner les sécurités contre le pishing et le spam. C'est pour ces raisons qu'il faut chiffrer les données des mail et mettre des anti-spams.
+- Le serveur mail : Les serveurs de messagerie ont de nombreuses vulnérabilités exploitées par des personnes malveillantes. Il existe le spam et le phishing qui ciblent la messagerie en envoyant des e-mails frauduleux depuis des serveurs compromis. Il existe également les attaques de spoofing qui consistent à falsifier les en-têtes d'e-mails pour faire croire qu'ils proviennent d'une source sûre, ce qui est utilisé pour contourner les mesures de sécurité contre le phishing et le spam. C'est pourquoi il est important de chiffrer les données des e-mails et de mettre en place des anti-spams.
 
-- Le DNS : Le DNS à une vulnérabilité appelée cache poisoning. Ca consiste à altérer les enregistrements de cache d'un serveur DNS avec de fausses information, entrainant le détournement de trafic web vers des sites malveillants. Le DNS est également sensible au DDOS, rendant ainsi les service DNS inaccessibles pour les utilisateurs.
+- Le DNS : Le DNS a une vulnérabilité appelée "cache poisoning". Cela consiste à altérer les enregistrements de cache d'un serveur DNS avec de fausses informations, entraînant le détournement du trafic web vers des sites malveillants. Le DNS est également sensible aux attaques par déni de service distribué (DDoS), rendant ainsi les services DNS inaccessibles pour les utilisateurs.
 
 # Évaluation des risques
 ## DNS
