@@ -19,7 +19,7 @@ Voici les infrastructures à protégés dans le réseaux:
 
 Voici les menaces possibles pour chaque biens du réseau. 
 
-- Le VPS : Le VPS peut être sujet à des attaques venant de personnes malveillantes. C'est pour cette raison que notre VPS contient un mot de passe fort avec un maximum de 3 essaient. De plus, il y a un petit temps de pause entre chaque essais qui empêchent de mettre un grand nombre de combinaisons à la fois. Cela réduit les risques d'un attaque par brute force.
+- Le VPS : Le VPS peut être sujet à des attaques venant de personnes malveillantes. C'est pour cette raison que notre VPS contient des clés RSA à la place d'un mot de passe car on a désactivé le mot de passe. Cela réduit les risques d'un attaque par brute force. Malgré tout, il y a toujours des risque que l'on perde la clé privée.
 
 - La Base de données : La base de données peut subir des menaces venant de l'extérieur. Une de ses principales menaces est l'injection SQL. Ça consiste à exploiter les failles de sécurité des applications web pour injecter du code SQL malveillant. Cela peut leur permettre d'accéder, modifier ou supprimer des données.
 Il y a également une menace des accès, c'est à dire lorsque l'attaquant cherche à obtenir les accès à la base de données. C'est pour cette raison qu'il faut donner les accès minimum possible aux utilisateurs. Enfin, il y a une possibilité d'attaque par déni de service en submergeant les ressources du serveur avec un trafic illégitime.
