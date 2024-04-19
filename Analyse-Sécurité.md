@@ -105,7 +105,7 @@ Vérifier périodiquement les points suivants:
 - les configurations sont dans les dernières versions
 - les logs afin de détecter les modifications ou suppressions non autorisées.
 
-# Procédures de Détection, Réaction et Récupération
+# Gestion des risques résiduels et procédures de Détection / Réaction / Récupération
 
 La cybersécurité est un domaine en constante évolution, confronté à des menaces de plus en plus sophistiquées. Pour assurer la protection des systèmes informatiques et le bon déroulement des activités, il est important de mettre en place des procédures rigoureuses de détection, réaction et récupération face aux incidents de sécurité.
 
