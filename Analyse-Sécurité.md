@@ -1,3 +1,6 @@
+![schema_reseau](https://github.com/4lex42/Admin2/assets/147057159/ee2fd038-9c92-4598-a526-2297ca21ca0b)
+
+
 # Biens à protéger
 
 Voici les infrastructures à protégés dans le réseaux:
