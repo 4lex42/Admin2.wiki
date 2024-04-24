@@ -6,6 +6,8 @@
 
 Voici les infrastructures à protéger dans le réseau :
 
+- Le VPS : Le VPS est très important et doit être fortement protégé. En effet, il contient les serveurs qui composent l'infrastructure du réseau (cf. Schéma Réseau). Le moindre problème avec le VPS pourrait avoir des répercussions sur tout le réseau ainsi que les serveurs qui le composent, car on peut accéder directement aux serveurs depuis le VPS.
+
 - La base de données (MariaDB) : La base de données est souvent la plus importante dans une entreprise. En effet, elle contient toutes les données privées de l'entreprise comme les informations clients, les transactions financières, les données de produits, etc. C'est un point essentiel à protéger car le moindre problème tel qu'un vol ou une perte de données peut avoir de graves répercussions sur l'entreprise et sur les clients.
 
 - Le serveur Web (Nginx) : Le serveur web est très important car il est utilisé pour héberger des sites et applications. Il permet ainsi une liaison entre l'entreprise et le client, garantissant la disponibilité des services. (Nginx est réputé pour sa fiabilité à gérer des charges élevées de manière efficace.)
