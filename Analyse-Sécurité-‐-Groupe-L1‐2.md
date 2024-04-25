@@ -32,15 +32,21 @@ Voici les menaces possibles pour chaque bien du réseau :
 
 - Le serveur mail : Les serveurs de messagerie ont de nombreuses vulnérabilités exploitées par des personnes malveillantes. Il existe le spam qui cible la messagerie en envoyant des e-mails frauduleux depuis des serveurs compromis. De ce fait, les risques sont doublés car il y a des spams entrants, qui peuvent par exemple contenir des programmes dangereux, ainsi que les spams sortants, qui peuvent être détectés par les fournisseurs de services Internet et bloquer notre adresse IP afin d'empêcher la diffusion de spam. Il existe également les attaques de spoofing qui consistent à falsifier les en-têtes d'e-mails pour faire croire qu'ils proviennent d'une source sûre, ce qui est utilisé pour contourner les mesures de sécurité contre et le spam. C'est pourquoi il est important de chiffrer les données des e-mails et de mettre en place des anti-spams.
 
-- Le DNS : Le DNS a une vulnérabilité appelée "cache poisoning". Cela consiste à altérer les enregistrements de cache d'un serveur DNS avec de fausses informations, entraînant le détournement du trafic web vers des sites malveillants. Le DNS est également sensible aux attaques par déni de service distribué (DDoS), rendant ainsi les services DNS inaccessibles pour les utilisateurs.
+- Le DNS : Le DNS a une vulnérabilité appelée "empoisonnement du cache" (cache poisoning) et également appelé "usurpation de DNS" (DNS spoofing). Cela consiste à altérer les enregistrements de cache d'un serveur DNS avec de fausses informations, entraînant le détournement du trafic web vers des sites malveillants.
+Il n'existe généralement aucun moyen pour les résolveurs DNS de vérifier les données contenues dans leur cache, les informations erronées restent dans le cache jusqu'à l'expiration du TTL (Time to Live) ou jusqu'à ce qu'elles soient supprimées manuellement.
+Le DNS est également sensible aux attaques par déni de service distribué (DDoS), rendant ainsi les services DNS inaccessibles pour les utilisateurs.
+Dans un type d'attaque DDOS, un volume élevé de requêtes DNS est envoyé au serveur. L'attaquant envoie des requêtes à partir de sa propre adresse IP mais demande que les réponses soient transmises à la victime. A cela une technique appelée amplification peut être utilisée, dans laquelle, la demande usurpée demande une réponse très longue. La victime recevra un flot de réponses DNS longues et indésirables qui peuvent mettre hors service le serveur.
 
 # Évaluation des risques
+## Hote Docker
+| # | Menace | Probabilité | Impact | Risque | Contre-mesure |
+|---|--------|-------------|--------|--------|--------------|
+
 ## DNS
 | # | Menace | Probabilité | Impact | Risque | Contre-mesure |
 |---|--------|-------------|--------|--------|--------------|
-| 1 | Empoisonnement du cache | Faible | Moyen | Moyen | DNSSEC |
-| 2 | Usurpation du DNS | Faible | Moyen | Moyen | DNSSEC |
-| 3 | DDOS | Faible | Fort | Moyen | Désactiver DNS récursif |
+| 1 | Empoisonnement du cache | Faible | Moyen | Moyen | DNSSEC, Désactiver DNS récursif |
+| 2 | DDOS | Faible | Fort | Moyen | Désactiver DNS récursif |
 
 ## Web
 | # | Menace | Probabilité | Impact | Risque | Contre-mesure |
@@ -62,13 +68,20 @@ Voici les menaces possibles pour chaque bien du réseau :
 
 ## DNS
 ### DNSSEC
+L'application de protocoles de sécurité tel que DNSSEC permet de protéger l'infrastructure DNS face aux attaques.
 Il ajoute une couche de sécurité supplémentaire en validant les réponses DNS à l'aide de signatures numériques. Pour ce faire, signer la zone avec des clés cryptographiques. Les résolveurs vérifieront ensuite ces signatures.
 
+### DNS récursif
+Pour éviter une attaque de type DDOS, aller dans le fichier de configuration DNS named.conf et ajouter la ligne suivante dans les options de configuration globale du serveur:
+
+    recursion no;
+
+Cela permet d'éviter d'être vulnérable aux fausses requêtes et de submerger l’adresse IP avec un volume de trafic trop important pour être traité.
 
 ## WEB
 ### HTTPS
 Les données transmises entre le navigateur et le serveur n'étant pas cryptées, elles peuvent être interceptées par une attaque du type Man In the Middle. Sans le protocole HTTPS, les mots de passe, coordonnées bancaire et informations personnelles sont exposées et vulnérables.
-Le navigateur et le serveur web échangent des données cryptées à l'aide du protocole TLS. TLS est un certificat numérique qui permet de crypter les données. De plus si HTTPS n'est pas configuré, cela affichera un avertissement de sécurité aux visiteurs ce qui réduira le traffic et pénalisera le site au niveau des résultats de recherche.
+Le navigateur et le serveur web échangent des données cryptées à l'aide du protocole TLS. TLS est un certificat numérique qui permet de crypter les données. De plus si HTTPS n'est pas configuré, cela affichera un avertissement de sécurité aux visiteurs ce qui réduira le trafic et pénalisera le site au niveau des résultats de recherche.
 
 ### Moindre Privilège
 Réduire le privilège d'un service afin que ce service puisse fonctionner avec seulement les privilèges nécessaires. Cela permet d'éviter qu'un service compromis permette d'exploiter le serveur. 
@@ -77,7 +90,7 @@ Réduire le privilège d'un service afin que ce service puisse fonctionner avec 
 Sauvegarder régulièrement l'état du site permet de rétablir l'état du site en cas d'attaques ou de perte des données.
 
 ### Pare-feu
-Contrôle du traffic du serveur, les connexions non autorisées seront bloquées ce qui réduira l'exposition aux attaques.
+Contrôle du trafic du serveur, les connexions non autorisées seront bloquées ce qui réduira l'exposition aux attaques.
 
 ### Mises à jour
 Mettre à jour les services liés au serveur web afin d'avoir les dernières versions.
