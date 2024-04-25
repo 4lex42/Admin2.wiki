@@ -22,7 +22,9 @@ Voici les infrastructures à protéger dans le réseau :
 
 Voici les menaces possibles pour chaque bien du réseau :
 
-- Le VPS : Le VPS peut être sujet à des attaques de personnes malveillantes. C'est pour cette raison que notre VPS contient des clés RSA à la place d'un mot de passe car nous avons désactivé le mot de passe pour la connexion SSH. Cela réduit les risques d'une attaque par force brute car seuls les utilisateurs en possession d'une clé privée peuvent y accéder. Malgré tout, il y a toujours un risque de perte de la clé privée.
+- Le VPS : Le VPS peut être sujet à des attaques de personnes malveillantes. C'est pour cette raison que notre VPS contient des clés RSA à la place d'un mot de passe car nous avons désactivé le mot de passe pour la connexion SSH. Cela réduit les risques d'une attaque par force brute car cela fonctionne à l'aide d'une paire de clés. Pour ce faire, il faut générer une paire de clé, une publique et une privée. L'utilisateur doit garder la clé privée pour lui-même et envoyer la clé publique au serveur SSH qui la stockera.
+Lors de la connexion au serveur distant, l'appareil de l'utilisateur fournit la clé privée que le serveur compare à la clé publique associée pour établir la connexion. Malgré tout, il y a toujours un risque de perte de la clé privée.
+La "compromission de compte", dans le cas où un des utilisateurs ayant un accès au VPS voit son compte compromis et qu'un attaquant utilise son compte pour manipuler le VPS, l'impact est très important. C'est pour cette raison qu'est appliqué le principe de "moindre privilège"; Chaque utilisateur doit être limité à ce dont il a besoin pour exercer ses responsabilités.
 
 - La base de données : La base de données peut subir des menaces de l'extérieur. Une de ses principales menaces est l'injection SQL. Cela consiste à exploiter les failles de sécurité des applications web pour injecter du code SQL malveillant, ce qui peut permettre aux attaquants d'accéder, de modifier ou de supprimer des données. Il y a également une menace d'accès lorsque l'attaquant cherche à obtenir les accès à la base de données. C'est pour cette raison qu'il faut accorder les accès les plus restreints possibles aux utilisateurs. Enfin, il y a une possibilité d'attaque par déni de service en submergeant les ressources du serveur avec un trafic illégitime.
 
@@ -38,9 +40,11 @@ Le DNS est également sensible aux attaques par déni de service distribué (DDo
 Dans un type d'attaque DDOS, un volume élevé de requêtes DNS est envoyé au serveur. L'attaquant envoie des requêtes à partir de sa propre adresse IP mais demande que les réponses soient transmises à la victime. A cela une technique appelée amplification peut être utilisée, dans laquelle, la demande usurpée demande une réponse très longue. La victime recevra un flot de réponses DNS longues et indésirables qui peuvent mettre hors service le serveur.
 
 # Évaluation des risques
-## Hote Docker
+## Hôte docker
 | # | Menace | Probabilité | Impact | Risque | Contre-mesure |
 |---|--------|-------------|--------|--------|--------------|
+| 1 | Force brute | Fort | Fort | Fort | Clés RSA |
+| 2 | Compromission de compte | Faible | Fort | Moyen | Moindre privilège |
 
 ## DNS
 | # | Menace | Probabilité | Impact | Risque | Contre-mesure |
@@ -65,6 +69,11 @@ Dans un type d'attaque DDOS, un volume élevé de requêtes DNS est envoyé au s
 
 # Contre-mesures
 ## hôte Docker
+### Moindre Privilège
+Réduire le privilège des utilisateurs aux services nécessaires afin que les services puisse fonctionner avec seulement les privilèges nécessaires. Cela permet d'éviter qu'un utilisateur compromis permette d'exploiter tout le serveur.
+
+### Clés RSA
+L'authentification par mot de passe peut être sujet à une attaque "force brute". C'est pourquoi l'authentification SSH par clés est optée.
 
 ## DNS
 ### DNSSEC
@@ -80,11 +89,8 @@ Cela permet d'éviter d'être vulnérable aux fausses requêtes et de submerger 
 
 ## WEB
 ### HTTPS
-Les données transmises entre le navigateur et le serveur n'étant pas cryptées, elles peuvent être interceptées par une attaque du type Man In the Middle. Sans le protocole HTTPS, les mots de passe, coordonnées bancaire et informations personnelles sont exposées et vulnérables.
-Le navigateur et le serveur web échangent des données cryptées à l'aide du protocole TLS. TLS est un certificat numérique qui permet de crypter les données. De plus si HTTPS n'est pas configuré, cela affichera un avertissement de sécurité aux visiteurs ce qui réduira le trafic et pénalisera le site au niveau des résultats de recherche.
-
-### Moindre Privilège
-Réduire le privilège d'un service afin que ce service puisse fonctionner avec seulement les privilèges nécessaires. Cela permet d'éviter qu'un service compromis permette d'exploiter le serveur. 
+HTTPS permet de garantir la confidentialité des données. Les données transmises entre le navigateur et le serveur n'étant pas cryptées, elles peuvent être interceptées par une attaque du type Man In the Middle. Sans le protocole HTTPS, les mots de passe, coordonnées bancaire et informations personnelles sont exposées et vulnérables.
+Le navigateur et le serveur web échangent des données cryptées à l'aide du protocole TLS. TLS est un certificat numérique qui permet de crypter les données. De plus si HTTPS n'est pas configuré, cela affichera un avertissement de sécurité aux visiteurs ce qui réduira le trafic et pénalisera le site au niveau des résultats de recherche. 
 
 ### Backup
 Sauvegarder régulièrement l'état du site permet de rétablir l'état du site en cas d'attaques ou de perte des données.
