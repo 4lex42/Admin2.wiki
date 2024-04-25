@@ -22,28 +22,68 @@ Voici les infrastructures à protéger dans le réseau :
 
 Voici les menaces possibles pour chaque bien du réseau :
 
-- Le VPS : Le VPS peut être sujet à des attaques de personnes malveillantes. C'est pour cette raison que notre VPS contient des clés RSA à la place d'un mot de passe car nous avons désactivé le mot de passe pour la connexion SSH. Cela réduit les risques d'une attaque par force brute car cela fonctionne à l'aide d'une paire de clés. Pour ce faire, il faut générer une paire de clé, une publique et une privée. L'utilisateur doit garder la clé privée pour lui-même et envoyer la clé publique au serveur SSH qui la stockera.
-Lors de la connexion au serveur distant, l'appareil de l'utilisateur fournit la clé privée que le serveur compare à la clé publique associée pour établir la connexion. Malgré tout, il y a toujours un risque de perte de la clé privée.
+## VPS
+### Force brute
+Une attaque par force brute consiste à tester chaque combinaison de mot de passe possible afin de se connecter au service ciblé. Il s'agit d'une tactique de piratage très répandue pour avoir accès à un compte ou un système. Une attaque par force brute peut prendre quelques secondes voir plusieurs années selon la complexité du mot de passe. Il est fortement recommandé d'avoir un mot de passe robuste et unique pour différentes plateforme afin d'éviter l'accès non autorisé par force brute.
+les différents types d'attaques par force brute:
+
+- Attaque simple par force brute
+
+L'attaquant tente de deviner manuellement le mot de passe.
+
+- Attaque par dictionnaire
+
+L'attaquant utilise une liste de dictionnaires de mots, phrases et de mot de passe courants.
+
+- Attaque hybride
+
+L'attaquant tente de deviner le mot de passe en combinant des mots populaires avec des caractères spéciaux ou des chiffres. (exemple: Bruxelles2024)
+
+- Attaque par force brute inverse
+
+L'attaquant choisit un mot de passe parmi une liste de mots de passes connus et tente de trouver un identifiant qui puisse avoir ce mot de passe comme accès.
+
+- Attaque par identifiants piratés
+
+Les utilisateurs utilisent souvent le même mot de passe sur différentes plateformes. Si les informations de connexion d'un utilisateur sont piratées, l'attaquant qui obtient ces informations va tenter d'utiliser ces informations afin de se connecter à d'autres plateformes.
+
+### Compromission de compte
 La "compromission de compte", dans le cas où un des utilisateurs ayant un accès au VPS voit son compte compromis et qu'un attaquant utilise son compte pour manipuler le VPS, l'impact est très important. C'est pour cette raison qu'est appliqué le principe de "moindre privilège"; Chaque utilisateur doit être limité à ce dont il a besoin pour exercer ses responsabilités.
 
-- La base de données : La base de données peut subir des menaces de l'extérieur. Une de ses principales menaces est l'injection SQL. Cela consiste à exploiter les failles de sécurité des applications web pour injecter du code SQL malveillant, ce qui peut permettre aux attaquants d'accéder, de modifier ou de supprimer des données. Il y a également une menace d'accès lorsque l'attaquant cherche à obtenir les accès à la base de données. C'est pour cette raison qu'il faut accorder les accès les plus restreints possibles aux utilisateurs. Enfin, il y a une possibilité d'attaque par déni de service en submergeant les ressources du serveur avec un trafic illégitime.
-
-- Le serveur web : Le serveur web peut être sujet à des attaques s'il n'est pas protégé, c'est pourquoi nous devons le chiffrer en HTTPS grâce à un chiffrement TLS qui permet de garantir la sécurité des informations lors du passage par le site.
-
-- Le service PHP : Le service PHP peut être sensible aux failles de sécurité des sessions. En effet, si le service PHP n'est pas suffisamment sécurisé, l'attaquant pourrait voler des identifiants de session.
-
-- Le serveur mail : Les serveurs de messagerie ont de nombreuses vulnérabilités exploitées par des personnes malveillantes. Il existe le spam qui cible la messagerie en envoyant des e-mails frauduleux depuis des serveurs compromis. De ce fait, les risques sont doublés car il y a des spams entrants, qui peuvent par exemple contenir des programmes dangereux, ainsi que les spams sortants, qui peuvent être détectés par les fournisseurs de services Internet et bloquer notre adresse IP afin d'empêcher la diffusion de spam. Il existe également les attaques de spoofing qui consistent à falsifier les en-têtes d'e-mails pour faire croire qu'ils proviennent d'une source sûre, ce qui est utilisé pour contourner les mesures de sécurité contre et le spam. C'est pourquoi il est important de chiffrer les données des e-mails et de mettre en place des anti-spams.
-
-- Le DNS : Le DNS a une vulnérabilité appelée "empoisonnement du cache" (cache poisoning) et également appelé "usurpation de DNS" (DNS spoofing). Cela consiste à altérer les enregistrements de cache d'un serveur DNS avec de fausses informations, entraînant le détournement du trafic web vers des sites malveillants.
+## DNS
+### Empoisonnement du cache
+Le DNS a une vulnérabilité appelée "empoisonnement du cache" (cache poisoning) et également appelé "usurpation de DNS" (DNS spoofing). Cela consiste à altérer les enregistrements de cache d'un serveur DNS avec de fausses informations, entraînant le détournement du trafic web vers des sites malveillants.
 Il n'existe généralement aucun moyen pour les résolveurs DNS de vérifier les données contenues dans leur cache, les informations erronées restent dans le cache jusqu'à l'expiration du TTL (Time to Live) ou jusqu'à ce qu'elles soient supprimées manuellement.
-Le DNS est également sensible aux attaques par déni de service distribué (DDoS), rendant ainsi les services DNS inaccessibles pour les utilisateurs.
+
+### DDOS
+Le DNS est également sensible aux attaques par déni de service distribué (DDOS), rendant ainsi les services DNS inaccessibles pour les utilisateurs.
 Dans un type d'attaque DDOS, un volume élevé de requêtes DNS est envoyé au serveur. L'attaquant envoie des requêtes à partir de sa propre adresse IP mais demande que les réponses soient transmises à la victime. A cela une technique appelée amplification peut être utilisée, dans laquelle, la demande usurpée demande une réponse très longue. La victime recevra un flot de réponses DNS longues et indésirables qui peuvent mettre hors service le serveur.
+
+## WEB
+### Injection SQL
+La base de données peut subir des menaces de l'extérieur. Une de ses principales menaces est l'injection SQL. Cela consiste à exploiter les failles de sécurité des applications web pour injecter du code SQL malveillant, ce qui peut permettre aux attaquants d'accéder, de modifier ou de supprimer des données. Il y a également une menace d'accès lorsque l'attaquant cherche à obtenir les accès à la base de données. C'est pour cette raison qu'il faut accorder les accès les plus restreints possibles aux utilisateurs. Enfin, il y a une possibilité d'attaque par déni de service en submergeant les ressources du serveur avec un trafic illégitime.
+
+### Confidentialité des données
+Le protocole HTTP permet de transmettre les données des pages web pour qu'elles soient livrées au navigateur. Par contre, les données envoyées ne sont pas chiffrées et peuvent être interceptées et lues par un attaquant.
+Si des données sensibles sont échangées, tel que des coordonnées bancaires, cela peut avoir un impact très néfaste.
+Le serveur web peut être sujet à des attaques s'il n'est pas protégé, c'est pourquoi nous devons le chiffrer en HTTPS grâce à un chiffrement TLS qui permet de garantir la sécurité des informations lors du passage par le site.
+
+### PHP
+Le service PHP peut être sensible aux failles de sécurité des sessions. En effet, si le service PHP n'est pas suffisamment sécurisé, l'attaquant pourrait voler des identifiants de session.
+
+## Mail
+### Spam
+Il existe le spam qui cible la messagerie en envoyant des e-mails frauduleux depuis des serveurs compromis. De ce fait, les risques sont doublés car il y a des spams entrants, qui peuvent par exemple contenir des programmes dangereux, ainsi que les spams sortants, qui peuvent être détectés par les fournisseurs de services Internet et bloquer notre adresse IP afin d'empêcher la diffusion de spam.
+
+### Spoofing
+Il existe également les attaques de spoofing qui consistent à falsifier les en-têtes d'e-mails pour faire croire qu'ils proviennent d'une source sûre, ce qui est utilisé pour contourner les mesures de sécurité contre et le spam. C'est pourquoi il est important de chiffrer les données des e-mails et de mettre en place des anti-spams.
+
 
 # Évaluation des risques
 ## Hôte docker
 | # | Menace | Probabilité | Impact | Risque | Contre-mesure |
 |---|--------|-------------|--------|--------|--------------|
-| 1 | Force brute | Fort | Fort | Fort | Clés RSA |
+| 1 | Force brute | Fort | Fort | Fort | Clés RSA, Fail2Ban |
 | 2 | Compromission de compte | Faible | Fort | Moyen | Moindre privilège |
 
 ## DNS
@@ -72,13 +112,41 @@ Dans un type d'attaque DDOS, un volume élevé de requêtes DNS est envoyé au s
 ### Moindre Privilège
 Réduire le privilège des utilisateurs aux services nécessaires afin que les services puisse fonctionner avec seulement les privilèges nécessaires. Cela permet d'éviter qu'un utilisateur compromis permette d'exploiter tout le serveur.
 
+Exemple:
+
+Si un utilisateur a pour rôle de vérifier les mails, il n'a aucun intérêt à avoir accès à la base de données du serveur. De ce fait, son compte sera limité à l'accès au service mail et n'aura pas le droit d'interagir avec la base de données. Cela permet de ne pas exposer la base de données à des attaques si son compte est compromis.
+
 ### Clés RSA
 L'authentification par mot de passe peut être sujet à une attaque "force brute". C'est pourquoi l'authentification SSH par clés est optée.
+Notre VPS contient des clés RSA à la place d'un mot de passe car nous avons désactivé le mot de passe pour la connexion SSH. Cela réduit les risques d'une attaque par force brute car cela fonctionne à l'aide d'une paire de clés. Pour ce faire, il faut générer une paire de clé, une publique et une privée. L'utilisateur doit garder la clé privée pour lui-même et envoyer la clé publique au serveur SSH qui la stockera.
+Lors de la connexion au serveur distant, l'appareil de l'utilisateur fournit la clé privée que le serveur compare à la clé publique associée pour établir la connexion. Malgré tout, il y a toujours un risque de perte de la clé privée.
+
+### Fail2Ban
+Combiné à une authentification forte, Fail2Ban permet de limiter les attaques à répétition, ce qui est pertinent pour contrer les attaques par force brute. Il bloque automatiquement l'IP de l'attaquant si celui-ci échoue plusieurs tentatives de connexions. 
+Il est possible de contrôler les paramètres de blocage en cas d'erreurs répétées.
+Pour ce faire, aller dans le fichier de configuration /etc/fail2ban/ et y créer le fichier ssh.conf en y ajoutant les lignes suivantes:
+    
+    ignoreip = [IP]
+    findtime = 3600
+    bantime = 86400
+    maxretry = 3
+
+ignoreip: ignore le blocage de cette IP en cas d'erreurs répétées.
+
+findtime: limite les logs à 3600 secondes (1 heure).
+
+bantime: la durée du banissement à 86400 secondes (1 jour).
+
+maxretry: le nombre d'essai avant le blocage de l'IP.
 
 ## DNS
-### DNSSEC
+### DNSSEC (DNS Security Extensions)
 L'application de protocoles de sécurité tel que DNSSEC permet de protéger l'infrastructure DNS face aux attaques.
-Il ajoute une couche de sécurité supplémentaire en validant les réponses DNS à l'aide de signatures numériques. Pour ce faire, signer la zone avec des clés cryptographiques. Les résolveurs vérifieront ensuite ces signatures.
+Le DNS a été conçu en 1980 lorsque Internet était beaucoup plus petit et la sécurité n'était pas une priorité dans sa conception.
+DNSSEC ajoute une couche de sécurité supplémentaire en validant les réponses DNS à l'aide de signatures numériques. 
+Le DNSSEC met en oeuvre une politique de signature numérique hiérarchique sur toutes les couches DNS, il crée une chaine de confiance qui va jusqu'à la racine. 
+DNSSEC a un enregistrement nommé "Delegation Signer" (DS) pour permettre la chaine de confiance dans une zone parent à une zone enfant. Un opérateur de la zone hache la DNSKEY contenant la KSK publique et le donne à la zone parent pour qu'elle le publie en tant que DS.
+Lorsqu'un résolveur se dirige vers une zone enfant, la zone parent fournit un enregistrement DS. A partir du DS, les résolveurs savent que la zone enfant est compatible DNSSEC. Pour vérifier la validité de la KSK publique de la zone enfant, le résolveur la vérifie en la hachant et en la comparant au DS du parent. Si le DS parent correspond au KSK publique de l'enfant, le résolveur peut faire confiance à tous les enregistrements de la zone enfant. C'est ainsi que se construit la chaine de confiance DNSSEC.  
 
 ### DNS récursif
 Pour éviter une attaque de type DDOS, aller dans le fichier de configuration DNS named.conf et ajouter la ligne suivante dans les options de configuration globale du serveur:
@@ -90,43 +158,75 @@ Cela permet d'éviter d'être vulnérable aux fausses requêtes et de submerger 
 ## WEB
 ### HTTPS
 HTTPS permet de garantir la confidentialité des données. Les données transmises entre le navigateur et le serveur n'étant pas cryptées, elles peuvent être interceptées par une attaque du type Man In the Middle. Sans le protocole HTTPS, les mots de passe, coordonnées bancaire et informations personnelles sont exposées et vulnérables.
+Les sites web HTTPS doivent obtenir un certificat auprès d'une autorité de certification (CA) indépendante.
 Le navigateur et le serveur web échangent des données cryptées à l'aide du protocole TLS. TLS est un certificat numérique qui permet de crypter les données. De plus si HTTPS n'est pas configuré, cela affichera un avertissement de sécurité aux visiteurs ce qui réduira le trafic et pénalisera le site au niveau des résultats de recherche. 
 
 ### Backup
-Sauvegarder régulièrement l'état du site permet de rétablir l'état du site en cas d'attaques ou de perte des données.
+Sauvegarder régulièrement l'état du système permet de rétablir l'état en cas d'attaques ou de perte des données.
+Une copie de l'état peut se faire sur une plateforme tel que github ou une alternative tel qu'un stockage externe. L'avantage du github est sa disponibilité et sa facilité d'accès puisqu'elle est gratuite et accessible n'importe où.
 
 ### Pare-feu
 Contrôle du trafic du serveur, les connexions non autorisées seront bloquées ce qui réduira l'exposition aux attaques.
+La mise en place d'un pare-feu UFW (Uncomplicated Firewall) est une solution simple pour sécuriser le réseau. Le pare-feu doit être configuré de tel sorte à autoriser les connexion SSH afin de le gérer à distance:
+
+    sudo ufw allow ssh
+
+Activer UFW:
+
+    sudo ufw enable
+
+Autoriser les connexions HTTP et HTTPS
+
+    sudo ufw allow http
+
+    sudo ufw allow https
+
+Il existe de nombreux autres commandes afin de gérer UFW mais nous nous limitons à celles-ci.
 
 ### Mises à jour
 Mettre à jour les services liés au serveur web afin d'avoir les dernières versions.
-
+Les mises à jour permettent d'avoir les dernières mesures de sécurité permettant de contrer les vulnérabilités actuels.
 
 ## Mail
 ### Man in the Middle
 Utiliser les versions récentes de SSL/TLS. Sécuriser le serveur avec un certificat SSL et obtenir un certificat S/MIME afin de fournir un cryptage et des signatures numériques pour garantir la confidentialité, l'intégrité et l'authenticité des courriers.
 
-### Phishing
-Mettre en place des contrôles afin de confirmer qui envoie quoi.
-Configurer DKIM pour avoir une signature cryptée dans l'en tête des courriels qui va permettre aux destinataires de vérifier que le courriel provient de notre domaine et qu'il n'a pas été altéré pendant la transmission.
-
 Configurer DMARC pour vérifier que le domaine de l'expéditeur est le sien et n'a pas été usurpée. DMARC utilise SPF et DKIM pour valider l'authenticité des courriels et DMARC permet aussi de mettre en place une politique de validation. La politique peut être: none,
 quarantine ou reject.
 
-### Spam
+### SPF
 Filtrage de contenu pour bloquer les courriels et les expéditeurs considérés comme spam. Mettre à jour les filtres de spam.
 Configurer SPF (Sender Policy Framework) pour authentifier les serveurs autorisés et empêcher les spammeurs d'envoyer des courriels au nom de domaine.
 Cela est possible sur base d'un champ DNS de type TXT. Cela permet de vérifier si un serveur SMTP est autorisé à envoyer un mail pour ce domaine.
 
 L'enregistement SPF doit comporter les éléments suivants:
 - "v=spf1"
-- liste des adresses autorisées
+
+indique au serveur qu'il contient un enregistrement SPF. Chaque enregistrement SPF commence par ça.
+
+- ip4:[IP]
+
+Les adresses autorisées à envoyer des courriels.
+
 - "include"
+
+Domaine considéré comme autorisé.
+
 - "-all"
-- "~all"
+
+Indique au serveur que les adresses qui ne figurent pas dans l'enregistrement SPF doivent être refusés.
+
+
 
 exemple:
-    example.com    3600    IN    TXT    [serveurs autorisés]
+
+    example.com    3600    TXT    v=spf1 ip4:[IP] ip4:[IP] include: examplesender.email -all
+
+### DMARC (Domain-based Message Authentification Reporting and Conformance)
+DMARC permet d'indiquer aux serveurs de messagerie ce qu'ils doivent faire en cas d'échec de DKIM ou de SPF.
+En fonction des instructions, les courriels sont soit marqués indésirables, rejetés, ou autorisés.
+Les administrateurs de domaines reçoivent des rapport sur leur activité concernant les courriels qui les aident à adapter leur politique.
+
 
 ### Les personnes
 Apprendre aux personnes à repérer les tentatives de phishing et de signaler les courriers dangereux. Mettre en place des simulations qui imitent des scénarios réels pour évaluer les niveaux de sensibilisation des personnes. Mettre à jour la formation des personnes selon les tendances, nouveautés. 
