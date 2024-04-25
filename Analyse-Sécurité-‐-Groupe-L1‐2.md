@@ -45,15 +45,16 @@ Voici les menaces possibles pour chaque bien du réseau :
 ## Web
 | # | Menace | Probabilité | Impact | Risque | Contre-mesure |
 |---|--------|-------------|--------|--------|--------------|
-| 1 | Injection SQL | Faible | Fort | Moyen | Sécuriser les champs de requêtes |
-| 2 | DDOS | Faible | Fort | Moyen | Backup des sites |
+| 1 | Man In The Middle | Moyen | Fort | Fort | HTTPS |
+| 2 | Injection SQL | Faible | Fort | Moyen | Sécuriser les champs de requêtes |
+| 3 | DDOS | Faible | Fort | Moyen | Backup des sites |
+
 
 ## Mail
 | # | Menace | Probabilité | Impact | Risque | Contre-mesure |
 |---|--------|-------------|--------|--------|--------------|
 | 1 | Man in the Middle | Moyen | Moyen | Moyen | TLS/SSL et S/MIME |
-| 2 | Phishing | Moyen | Fort | Fort | DKIM et DMARC |
-| 3 | Spam | Fort | Faible | Moyen | SPF |
+| 2 | Spam | Fort | Faible | Moyen | SPF |
 
 
 # Contre-mesures
@@ -66,6 +67,7 @@ Il ajoute une couche de sécurité supplémentaire en validant les réponses DNS
 
 ## WEB
 ### HTTPS
+Les données transmises entre le navigateur et le serveur n'étant pas cryptées, elles peuvent être interceptées par une attaque du type Man In the Middle. Sans le protocole HTTPS, les mots de passe, coordonnées bancaire et informations personnelles sont exposées et vulnérables.
 Le navigateur et le serveur web échangent des données cryptées à l'aide du protocole TLS. TLS est un certificat numérique qui permet de crypter les données. De plus si HTTPS n'est pas configuré, cela affichera un avertissement de sécurité aux visiteurs ce qui réduira le traffic et pénalisera le site au niveau des résultats de recherche.
 
 ### Moindre Privilège
@@ -85,9 +87,6 @@ Mettre à jour les services liés au serveur web afin d'avoir les dernières ver
 ### Man in the Middle
 Utiliser les versions récentes de SSL/TLS. Sécuriser le serveur avec un certificat SSL et obtenir un certificat S/MIME afin de fournir un cryptage et des signatures numériques pour garantir la confidentialité, l'intégrité et l'authenticité des courriers.
 
-### DKIM
-Ajout d'une signature cryptée dans l'en tête des courriels qui va permettre aux destinataires de vérifier que le courriel provient de notre domaine et qu'il n'a pas été altéré pendant la transmission.
-
 ### Phishing
 Mettre en place des contrôles afin de confirmer qui envoie quoi.
 Configurer DKIM pour avoir une signature cryptée dans l'en tête des courriels qui va permettre aux destinataires de vérifier que le courriel provient de notre domaine et qu'il n'a pas été altéré pendant la transmission.
@@ -97,7 +96,18 @@ quarantine ou reject.
 
 ### Spam
 Filtrage de contenu pour bloquer les courriels et les expéditeurs considérés comme spam. Mettre à jour les filtres de spam.
-Configurer SPF pour authentifier les courriels et empêcher les spammeurs d'envoyer des courriels au nom de domaine.
+Configurer SPF (Sender Policy Framework) pour authentifier les serveurs autorisés et empêcher les spammeurs d'envoyer des courriels au nom de domaine.
+Cela est possible sur base d'un champ DNS de type TXT. Cela permet de vérifier si un serveur SMTP est autorisé à envoyer un mail pour ce domaine.
+
+L'enregistement SPF doit comporter les éléments suivants:
+- "v=spf1"
+- liste des adresses autorisées
+- "include"
+- "-all"
+- "~all"
+
+exemple:
+    example.com    3600    IN    TXT    [serveurs autorisés]
 
 ### Les personnes
 Apprendre aux personnes à repérer les tentatives de phishing et de signaler les courriers dangereux. Mettre en place des simulations qui imitent des scénarios réels pour évaluer les niveaux de sensibilisation des personnes. Mettre à jour la formation des personnes selon les tendances, nouveautés. 
