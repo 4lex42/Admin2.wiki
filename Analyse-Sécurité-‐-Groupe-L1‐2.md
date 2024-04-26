@@ -274,12 +274,12 @@ Les courriels non authentifiés sont placés comme indésirables et considérés
 Les courriels non authentifiés sont rejetés.
 
 
-DMARC permet aux administrateurs de domaines de recevoir des rapport sur leur activité concernant les courriels qui les aident à adapter leur politique. En fonction des rappors qu'ils recoivent, ils peuvent décider de renforcer la politique de filtrage des courriels indésirables ou il peut alléger la politique si, par exemple, il voit que des courriels acceptables ont été rejetés.
+DMARC permet aux administrateurs de domaines de recevoir des rapport sur leur activité concernant les courriels qui les aident à adapter leur politique. En fonction des rapports qu'ils reçoivent, ils peuvent décider de renforcer la politique de filtrage des courriels indésirables ou il peut alléger la politique si, par exemple, il voit que des courriels acceptables ont été rejetés.
 
 
 ### Sensibilisation des utilisateurs
 Le maillon le plus faible d'un système sécurisé est l'humain.
-Les utilisateurs peuvent être victime d'ingénieurie sociale par les attaquants.
+Les utilisateurs peuvent être victime d’ingénierie sociale par les attaquants.
 Les attaquants se basent sur des stratégies de manipulation sur des personnes afin d'obtenir des accès ou obtenir des informations confidentielles.
 Apprendre aux personnes à repérer les tentatives de phishing et de signaler les courriers dangereux. Mettre en place des simulations qui imitent des scénarios réels pour évaluer les niveaux de sensibilisation des personnes. Mettre à jour la formation des personnes selon les tendances, nouveautés. 
 
@@ -291,5 +291,24 @@ Vérifier périodiquement les points suivants:
 
 # Gestion des risques résiduels et procédures de Détection / Réaction / Récupération
 
+L'infrastructure actuelle de notre réseau présente encore quelques menaces parmi celles citées plus haut dont leurs contre-mesures ne sont pas encore mises en place, ce qui la rend vulnérable aux attaques.
+
+Pour gérer ce genre d’événements, il est important d'organiser et de prévoir un plan détaillé des procédures à appliquer en cas de problème pour assurer une continuité des services efficace. Le mécanisme de Détection / Réaction / Récupération est alors conseillé.
+
+## Attaque DDoS (Distributed Denial of Service)
+
+### Détection
+Une attaque DDoS peut être repérée lorsque les services cessent de fonctionner.
+Pour réduire le risque, on peut mettre en place un firewall tel que Fail2Ban pour limiter certaines connexions suspectes vers l'hôte (VPS).
+Malheureusement, cette mesure ne permet pas d’empêcher complétement une attaque DDoS.
+
+### Réaction
+Il faut déterminer l'origine de l'attaque et agir en fonction.
+Une attaque DDoS indique soit une compromission des données de l'hôte (VPS), soit une atteinte aux données du fournisseur d'hébergement. En conséquence, il est crucial de contacter le fournisseur pour signaler toute vulnérabilité potentielle et demander un renforcement de son infrastructure anti-DDoS.
+
+### Récupération
+Pour rétablir les services, il est recommandé de changer d'hôte serveur et/ou de fournisseur d'hébergement. Cela nécessitera de récupérer les configurations à partir d'une sauvegarde et de les adapter au nouvel hôte. Il sera intéressant aussi de passer en revue les règles du firewall pour s'assurer qu'elles sont bien à jour. 
+
 # Maintenance à long terme
 
+Pour garantir une qualité optimale et une une continuité efficace des services sur le long terme, il est primordial de mettre en place des systèmes de surveillance ou même des processus automatisés pour assurer la stabilité de toute l'infrastructure réseau.
