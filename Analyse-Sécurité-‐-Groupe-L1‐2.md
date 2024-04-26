@@ -6,6 +6,7 @@
 # Schéma réseau
 ![Diagramme de sécurité de réseau (1)](https://github.com/4lex42/Admin2/assets/147057159/e79d26ac-eaf7-4931-b543-959c245883db)
 
+Sur le schéma, l'accès au VPS via SSH nécessite l'utilisation du port 52667. La structure du réseau est conçue pour faciliter une communication sécurisée. L'accès a été limité aux seuls ports nécessaires, comme le port 52667 pour SSH, le 80 pour http et 443 pour https du serveur web. Cela renforce la sécurité en réduisant les points d'entrée pour les attaquants.
 
 # Biens à protéger
 
