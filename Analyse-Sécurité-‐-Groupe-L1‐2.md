@@ -1,3 +1,8 @@
+# Étudiants (Auteurs)
+- Laroy Alex (4lex42)
+- Wasiq Yassa (ywsq)
+- Lefevre Pierre-Louis (Kirato77)
+
 # Schéma réseau
 ![Diagramme de sécurité de réseau (1)](https://github.com/4lex42/Admin2/assets/147057159/e79d26ac-eaf7-4931-b543-959c245883db)
 
