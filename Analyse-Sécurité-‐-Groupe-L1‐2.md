@@ -313,28 +313,66 @@ Pour rétablir les services, il est recommandé de changer d'hôte serveur et/ou
 
 Pour garantir une qualité optimale et une une continuité efficace des services sur le long terme, il est primordial de mettre en place des techniques de surveillance ou même des processus automatisés pour assurer la stabilité de toute l'infrastructure réseau.
 
-## Hôte Docker
-- Utilisation de systèmes de surveillance automatisés pour surveiller les conteneurs Docker en cours d'exécution, en détectant les anomalies de performance et les tentatives d'intrusion.
-- Mise en place de scripts automatisés pour la sauvegarde régulière des images Docker, afin de restaurer rapidement les conteneurs en cas de défaillance ou d'attaque.
+Voici quelques idées.
 
 ## Moindre Privilège
-- Mise en œuvre de scripts automatisés pour surveiller et gérer les privilèges des utilisateurs, en s'assurant qu'ils disposent uniquement des autorisations nécessaires à leurs tâches.
-- Configuration de systèmes de journalisation avancés pour suivre les changements dans les privilèges des utilisateurs et détecter les activités suspectes.
+- Utilisation de scripts automatisés pour gérer les privilèges des utilisateurs.
+- Configuration de systèmes de journalisation avancés pour détecter les changements suspects.
 
 ## Clés RSA
-- Utilisation de systèmes de gestion de clés (comme Vault) pour stocker et gérer les paires de clés RSA de manière sécurisée, avec des politiques d'accès strictes.
-- Mise en place de scripts automatisés pour surveiller l'intégrité des clés RSA, en détectant tout signe de compromission ou de perte de clé privée.
+- Stockage sécurisé des clés RSA avec des politiques d'accès strictes.
+- Surveillance automatisée de l'intégrité des clés RSA.
 
 ## Fail2Ban
-- Utilisation de tableaux de bord de surveillance pour visualiser les activités de blocage de Fail2Ban et détecter les tendances d'attaques récurrentes.
-- Intégration de scripts automatisés pour analyser les journaux de Fail2Ban et ajuster dynamiquement les paramètres de blocage en fonction des schémas d'attaque observés.
+- Surveillance des activités de blocage de Fail2Ban.
+- Analyse automatisée des journaux pour ajuster les paramètres de blocage.
 
 ## DNSSEC
-- Configuration de systèmes de surveillance pour vérifier régulièrement la validité des signatures DNSSEC et détecter toute altération malveillante.
-- Mise en place de sauvegardes régulières des clés DNSSEC et des données de signature pour restaurer l'intégrité en cas de compromission.
+- Surveillance régulière de la validité des signatures DNSSEC.
+- Sauvegardes régulières des clés DNSSEC pour restaurer l'intégrité.
 
 ## DNS récursif
-- Utilisation de scripts automatisés pour surveiller les requêtes DNS entrantes et détecter les schémas d'attaque de type DDoS.
-- Configuration de seuils d'alerte automatisés pour avertir les administrateurs lorsque le serveur DNS est soumis à une charge anormale.
+- Surveillance automatisée des requêtes DNS entrantes.
+- Alertes automatisées en cas de charge anormale sur le serveur DNS.
+
+## HTTPS
+- Renouvellement automatique des certificats SSL/TLS.
+- Surveillance de la configuration TLS pour détecter les faiblesses potentielles.
+
+## Backup
+- Plan de sauvegarde complet avec automatisation.
+- Tests réguliers de restauration pour garantir l'efficacité du plan.
+
+## Sécuriser les champs de requêtes
+- Validation rigoureuse des données côté serveur.
+- Chiffrement des données sensibles lors de leur transmission.
+
+## Pare-feu
+- Configuration avancée du pare-feu pour limiter l'exposition aux attaques.
+- Surveillance des journaux du pare-feu pour détecter les tentatives d'intrusion.
+
+## Mises à jour
+- Gestion centralisée des mises à jour avec des outils d'automatisation.
+- Tests de compatibilité avant le déploiement en production.
+
+## Man in the Middle
+- Détection des attaques MITM avec des outils spécialisés.
+- Utilisation de chiffrement de bout en bout pour les communications sensibles.
+
+## SPF
+- Automatisation de la configuration SPF pour prévenir le phishing.
+- Surveillance des enregistrements SPF pour détecter les changements non autorisés.
+
+## DMARC
+- Configuration des rapports DMARC pour surveiller l'activité des courriels.
+- Adoption progressive d'une politique DMARC pour renforcer la sécurité des courriels.
+
+## Sensibilisation des utilisateurs
+- Programme de sensibilisation continue à la sécurité.
+- Simulations d'attaques pour évaluer la résilience des utilisateurs.
+
+## Audits
+- Audits réguliers de conformité pour garantir le respect des normes.
+- Analyse régulière des journaux pour détecter les activités suspectes.
 
 Ces approches combinées de surveillance automatisée, de sauvegardes régulières et de réponses rapides aux menaces contribueront à assurer la stabilité et la sécurité à long terme des systèmes mis en place.
