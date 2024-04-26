@@ -50,6 +50,9 @@ Les utilisateurs utilisent souvent le même mot de passe sur différentes platef
 ### Compromission de compte
 La "compromission de compte", dans le cas où un des utilisateurs ayant un accès au VPS voit son compte compromis et qu'un attaquant utilise son compte pour manipuler le VPS, l'impact est très important. C'est pour cette raison qu'est appliqué le principe de "moindre privilège"; Chaque utilisateur doit être limité à ce dont il a besoin pour exercer ses responsabilités.
 
+### Ingénieurie sociale
+L'ingénieurie sociale est une méthode d'attaque où des stratégies de manipulation sont mises en oeuvre afin de tromper la confiance d'un individu. Les attaques ne sont pas basés sur des concepts techniques mais ciblent directement une personne ou un groupe de personnes afin d'obtenir des informations confidentielles.
+
 ## DNS
 ### Empoisonnement du cache
 Le DNS a une vulnérabilité appelée "empoisonnement du cache" (cache poisoning) et également appelé "usurpation de DNS" (DNS spoofing). Cela consiste à altérer les enregistrements de cache d'un serveur DNS avec de fausses informations, entraînant le détournement du trafic web vers des sites malveillants.
@@ -84,6 +87,7 @@ Il existe également les attaques de spoofing qui consistent à falsifier les en
 |---|--------|-------------|--------|--------|--------------|
 | 1 | Force brute | Fort | Fort | Fort | Clés RSA, Fail2Ban |
 | 2 | Compromission de compte | Faible | Fort | Moyen | Moindre privilège |
+| 3 | Ingénieurie sociale | Faible | Fort | Moyen | Formation, sensibilisation |
 
 ## DNS
 | # | Menace | Probabilité | Impact | Risque | Contre-mesure |
@@ -95,7 +99,7 @@ Il existe également les attaques de spoofing qui consistent à falsifier les en
 | # | Menace | Probabilité | Impact | Risque | Contre-mesure |
 |---|--------|-------------|--------|--------|--------------|
 | 1 | Man In The Middle | Moyen | Fort | Fort | HTTPS |
-| 2 | Injection SQL | Faible | Fort | Moyen | Sécuriser les champs de requêtes |
+| 2 | Injection SQL | Faible | Fort | Moyen | Sécuriser les champs de requêtes, Pare-feu |
 | 3 | DDOS | Faible | Fort | Moyen | Backup des sites |
 
 
@@ -164,6 +168,10 @@ Le navigateur et le serveur web échangent des données cryptées à l'aide du p
 Sauvegarder régulièrement l'état du système permet de rétablir l'état en cas d'attaques ou de perte des données.
 Une copie de l'état peut se faire sur une plateforme tel que github ou une alternative tel qu'un stockage externe. L'avantage du github est sa disponibilité et sa facilité d'accès puisqu'elle est gratuite et accessible n'importe où.
 
+### Sécuriser les champs de requêtes
+Utiliser les méthodes de requêtes appropriées en fonction des données à traiter, à envoyer à la base de données. Pour envoyer des données sensibles à la base de données, utilier des requêtes POST.
+Les requêtes GET ne sont pas sécurisées car elle affiche les paramètres dans la barre d'adresse. Contrairement aux requêtes POST qui envoient les données via le corps de la requête HTTP.
+
 ### Pare-feu
 Contrôle du trafic du serveur, les connexions non autorisées seront bloquées ce qui réduira l'exposition aux attaques.
 La mise en place d'un pare-feu UFW (Uncomplicated Firewall) est une solution simple pour sécuriser le réseau. Le pare-feu doit être configuré de tel sorte à autoriser les connexion SSH afin de le gérer à distance:
@@ -223,11 +231,47 @@ exemple:
 
 ### DMARC (Domain-based Message Authentification Reporting and Conformance)
 DMARC permet d'indiquer aux serveurs de messagerie ce qu'ils doivent faire en cas d'échec de DKIM ou de SPF.
-En fonction des instructions, les courriels sont soit marqués indésirables, rejetés, ou autorisés.
-Les administrateurs de domaines reçoivent des rapport sur leur activité concernant les courriels qui les aident à adapter leur politique.
+En fonction des instructions de politique DMARC, les courriels sont soit marqués indésirables, rejetés, ou autorisés.
+
+exemple:
+
+    v=DMARC1; p=reject; pct= 100; rua=mailto:email@example.com
+
+- v=DMARC1 
+
+indique que l'enregistrement est DMARC.
+
+- p=reject 
+
+indique que les requêtes non authentifiées doivent être rejetées.
+
+- pct=100 
+
+indique que 100% des courriels non authentifiés doivent être rejetés.
+
+- rua=mailto:[mail] 
+
+indique l'adresse mail où les rapports doivent être envoyées.
+
+Différentes valeurs de politique:
+
+    p = none
+Les courriels non authentifiés qui arrivent sur le serveur sont traités normalement, c'est à dire, ils ne sont pas rejeté mais au contraire, ils sont traités comme des courriels authentifiés.
+
+    p = quarantine
+Les courriels non authentifiés sont placés comme indésirables et considérés comme spam.
+
+    p = reject
+Les courriels non authentifiés sont rejetés.
 
 
-### Les personnes
+DMARC permet aux administrateurs de domaines de recevoir des rapport sur leur activité concernant les courriels qui les aident à adapter leur politique. En fonction des rappors qu'ils recoivent, ils peuvent décider de renforcer la politique de filtrage des courriels indésirables ou il peut alléger la politique si, par exemple, il voit que des courriels acceptables ont été rejetés.
+
+
+### Sensibilisation des utilisateurs
+Le maillon le plus faible d'un système sécurisé est l'humain.
+Les utilisateurs peuvent être victime d'ingénieurie sociale par les attaquants.
+Les attaquants se basent sur des stratégies de manipulation sur des personnes afin d'obtenir des accès ou obtenir des informations confidentielles.
 Apprendre aux personnes à repérer les tentatives de phishing et de signaler les courriers dangereux. Mettre en place des simulations qui imitent des scénarios réels pour évaluer les niveaux de sensibilisation des personnes. Mettre à jour la formation des personnes selon les tendances, nouveautés. 
 
 ### Audits
