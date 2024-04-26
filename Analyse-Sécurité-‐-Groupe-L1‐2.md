@@ -311,4 +311,30 @@ Pour rétablir les services, il est recommandé de changer d'hôte serveur et/ou
 
 # Maintenance à long terme
 
-Pour garantir une qualité optimale et une une continuité efficace des services sur le long terme, il est primordial de mettre en place des systèmes de surveillance ou même des processus automatisés pour assurer la stabilité de toute l'infrastructure réseau.
+Pour garantir une qualité optimale et une une continuité efficace des services sur le long terme, il est primordial de mettre en place des techniques de surveillance ou même des processus automatisés pour assurer la stabilité de toute l'infrastructure réseau.
+
+## Hôte Docker
+- Utilisation de systèmes de surveillance automatisés pour surveiller les conteneurs Docker en cours d'exécution, en détectant les anomalies de performance et les tentatives d'intrusion.
+- Mise en place de scripts automatisés pour la sauvegarde régulière des images Docker, afin de restaurer rapidement les conteneurs en cas de défaillance ou d'attaque.
+
+## Moindre Privilège
+- Mise en œuvre de scripts automatisés pour surveiller et gérer les privilèges des utilisateurs, en s'assurant qu'ils disposent uniquement des autorisations nécessaires à leurs tâches.
+- Configuration de systèmes de journalisation avancés pour suivre les changements dans les privilèges des utilisateurs et détecter les activités suspectes.
+
+## Clés RSA
+- Utilisation de systèmes de gestion de clés (comme Vault) pour stocker et gérer les paires de clés RSA de manière sécurisée, avec des politiques d'accès strictes.
+- Mise en place de scripts automatisés pour surveiller l'intégrité des clés RSA, en détectant tout signe de compromission ou de perte de clé privée.
+
+## Fail2Ban
+- Utilisation de tableaux de bord de surveillance pour visualiser les activités de blocage de Fail2Ban et détecter les tendances d'attaques récurrentes.
+- Intégration de scripts automatisés pour analyser les journaux de Fail2Ban et ajuster dynamiquement les paramètres de blocage en fonction des schémas d'attaque observés.
+
+## DNSSEC
+- Configuration de systèmes de surveillance pour vérifier régulièrement la validité des signatures DNSSEC et détecter toute altération malveillante.
+- Mise en place de sauvegardes régulières des clés DNSSEC et des données de signature pour restaurer l'intégrité en cas de compromission.
+
+## DNS récursif
+- Utilisation de scripts automatisés pour surveiller les requêtes DNS entrantes et détecter les schémas d'attaque de type DDoS.
+- Configuration de seuils d'alerte automatisés pour avertir les administrateurs lorsque le serveur DNS est soumis à une charge anormale.
+
+Ces approches combinées de surveillance automatisée, de sauvegardes régulières et de réponses rapides aux menaces contribueront à assurer la stabilité et la sécurité à long terme des systèmes mis en place.
