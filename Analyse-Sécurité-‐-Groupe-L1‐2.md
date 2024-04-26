@@ -53,7 +53,7 @@ La "compromission de compte", dans le cas où un des utilisateurs ayant un accè
 ### Ingénieurie sociale
 L'ingénieurie sociale est une méthode d'attaque où des stratégies de manipulation sont mises en oeuvre afin de tromper la confiance d'un individu. Les attaques ne sont pas basés sur des concepts techniques mais ciblent directement une personne ou un groupe de personnes afin d'obtenir des informations confidentielles.
 
-##La base de données 
+## La base de données 
 La base de données peut subir des menaces de l'extérieur. Une de ses principales menaces est l'injection SQL. Cela consiste à exploiter les failles de sécurité des applications web pour injecter du code SQL malveillant, ce qui peut permettre aux attaquants d'accéder, de modifier ou de supprimer des données. Il y a également une menace d'accès lorsque l'attaquant cherche à obtenir les accès à la base de données. C'est pour cette raison qu'il faut accorder les accès les plus restreints possibles aux utilisateurs. Enfin, il y a une possibilité d'attaque par déni de service en submergeant les ressources du serveur avec un trafic illégitime.
 
 ## DNS
