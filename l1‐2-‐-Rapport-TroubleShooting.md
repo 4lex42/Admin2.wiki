@@ -3,7 +3,8 @@ Alex : Le docker swarm
 # Liste des outils
 
  - docker info : Affiche les informations détaillées sur le docker utilisé. Utile pour diagnostiquer et analyser l’environnement docker facilement.
- - sudo iptables -L : affiche la liste des règles du firewall actives sur le réseaux.
+ - sudo iptables -L : Affiche la liste des règles du firewall actives sur le réseaux.
+ - netstat -tuln : Affiche les connections actives TCP (-t) et UDP (-u) en mode liste (-l) avec les numéros de port et les adresses IP numérisées (-n).
 
 # Observation
 
