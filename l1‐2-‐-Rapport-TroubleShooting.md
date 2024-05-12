@@ -12,13 +12,19 @@ Je ne parvenais pas à accéder au swarm du vps que nous utilisons pour les TP, 
 
 ![Capture d'écran 2024-05-12 124844](https://github.com/4lex42/Admin2/assets/147047219/3624583a-a4ea-432e-8e86-8f7c8a026074)
 
-Comme vous pouvez le voir, il me dit qu'il met trop de temps pour joindre le réseau. J'ai donc fait un ```docker info``` afin de connaitre le status du swarm sur mon vps.
+Comme vous pouvez le voir, il me dit qu'il met trop de temps pour joindre le réseau. J'ai vérifié si le token était bon et je l'avais correctement écrit
+
+J'ai donc fait un ```docker info``` afin de connaitre le status du swarm sur mon vps.
 
 ![Capture d'écran 2024-05-12 124905](https://github.com/4lex42/Admin2/assets/147047219/3bd3dbde-062d-4f51-87c7-37724067c0ef)
 
 Il dit ici qu'il n'a pas réussi à joindre le vps principal.
 
 # Identification
+
+J'ai vérifié si la machine sur laquelle était le cluster était bien en Swarm Manager, sans quoi je ne peux pas rejoindre le cluster.
+
+En effet, le vps que je voulais rejoindre était bien Swarm Manager. Le problème ne résidait pas ici.
 
 J'ai voulu vérifier les connections réseau actives grâce à la commande:
 
