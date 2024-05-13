@@ -36,7 +36,7 @@ Nous avons remarqué que il y avait une connexion tcp en ipv6 sur le port 2377/t
 
 ![Capture d'écran 2024-05-12 124606](https://github.com/4lex42/Admin2/assets/147047219/be0224d9-5bf9-4519-a0ac-2a6fd00519c8)
 
-Nous avons également effectué une capture tshark pour vérifier ls paquets échangés:
+Nous avons également effectué une capture tshark pour vérifier les paquets échangés:
 
 
 ![image](https://github.com/4lex42/Admin2/assets/147057159/100179bf-0bc2-48cd-83f2-f1c302d57177)
