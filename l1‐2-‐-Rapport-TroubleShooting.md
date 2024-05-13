@@ -26,7 +26,7 @@ Nous avons vérifié si la machine sur laquelle était le cluster était bien en
 
 En effet, le vps que nous voulions rejoindre était bien Swarm Manager. Le problème ne résidait pas ici.
 
-Nous avons voulu vérifier les connections réseau actives grâce à la commande:
+Nous avons donc voulu vérifier les connections réseau actives grâce à la commande:
 
 ```netstat -tuln```
 
