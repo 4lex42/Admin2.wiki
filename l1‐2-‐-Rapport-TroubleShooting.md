@@ -3,7 +3,8 @@
  - docker info : Affiche les informations détaillées sur le docker utilisé. Utile pour diagnostiquer et analyser l’environnement docker facilement.
  - sudo iptables -L : Affiche la liste des règles du firewall actives sur le réseaux.
  - netstat -tuln : Affiche les connections actives TCP (-t) et UDP (-u) en mode liste (-l) avec les numéros de port et les adresses IP numérisées (-n).
- - tshark : Permet de capturer le traffic, les transmissions de paquets sur le réseau.
+ - tshark : Une alternative à 
+Wireshark, permettant de capturer le traffic, les transmissions de paquets sur le réseau.
 
 # Observation
 
@@ -31,6 +32,8 @@ Nous avons voulu vérifier les connections réseau actives grâce à la commande
 
 ![Capture d'écran 2024-05-12 131742](https://github.com/4lex42/Admin2/assets/147047219/d8fdfe9c-fcf9-43c2-963d-b7e9a98e3136)
 
+Nous avons remarqué que il y avait une connexion tcp en ipv6 sur le port 2377/tcp qui correspond au port de base de docker swarm mais il n'y a pas de connexion en ipv4 sur ce port.
+
 Nous avons également effectué une capture tshark pour vérifier les paquets échangés:
 
 
@@ -38,7 +41,7 @@ Nous avons également effectué une capture tshark pour vérifier les paquets é
 
 Ces transmissions indiquent qu'il n'y a pas eu de réponse SYN/ACK en retour des tentatives de connexion, ce qui suggère que soit le port 2377 sur l'hôte de destination est fermé ou que le trafic est bloqué par un pare-feu sur cet hôte.
 
-Nous avons remarqué que il y avait une connexion tcp en ipv6 sur le port 2377/tcp qui correspond au port de base de docker swarm mais il n'y a pas de connexion en ipv4 sur ce port alors nous avons voulu vérifier les ports ouverts grâce à la commande:
+Nous avons voulu vérifier les ports ouverts grâce à la commande:
 
 ```sudo iptables -L```
 
