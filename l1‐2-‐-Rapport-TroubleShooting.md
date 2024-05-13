@@ -3,7 +3,7 @@
  - docker info : Affiche les informations détaillées sur le docker utilisé. Utile pour diagnostiquer et analyser l’environnement docker facilement.
  - sudo iptables -L : Affiche la liste des règles du firewall actives sur le réseaux.
  - netstat -tuln : Affiche les connections actives TCP (-t) et UDP (-u) en mode liste (-l) avec les numéros de port et les adresses IP numérisées (-n).
- - tshark : Permet d'afficher les transmissions de paquets.
+ - tshark : Permet de capturer le traffic, les transmissions de paquets sur le réseau.
 
 # Observation
 
