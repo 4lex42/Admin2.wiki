@@ -1,5 +1,3 @@
-Alex : Le docker swarm
-
 # Liste des outils
 
  - docker info : Affiche les informations détaillées sur le docker utilisé. Utile pour diagnostiquer et analyser l’environnement docker facilement.
