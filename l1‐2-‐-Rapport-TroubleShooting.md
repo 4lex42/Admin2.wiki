@@ -6,13 +6,13 @@
 
 # Observation
 
-Je ne parvenais pas à accéder au swarm du vps que nous utilisons pour les TP, qui est notre vps principal. Il était écrit que le swarm n'était pas joignable et mettait trop de temps pour le joindre avec docker swarm join. 
+Nous ne parvenions pas à accéder au swarm du vps que nous utilisons pour les TP, qui est notre vps principal. Il était écrit que le swarm n'était pas joignable et mettait trop de temps pour le joindre avec docker swarm join. 
 
 ![Capture d'écran 2024-05-12 124844](https://github.com/4lex42/Admin2/assets/147047219/3624583a-a4ea-432e-8e86-8f7c8a026074)
 
-Comme vous pouvez le voir, il me dit qu'il met trop de temps pour joindre le réseau. J'ai vérifié si le token était bon et je l'avais correctement écrit
+Comme vous pouvez le voir, il me dit qu'il met trop de temps pour joindre le réseau. Nous avons vérifié si le token était bon et il était correctement écrit
 
-J'ai donc fait un ```docker info``` afin de connaitre le status du swarm sur mon vps.
+Nous avons donc fait un ```docker info``` afin de connaitre le status du swarm sur mon vps.
 
 ![Capture d'écran 2024-05-12 124905](https://github.com/4lex42/Admin2/assets/147047219/3bd3dbde-062d-4f51-87c7-37724067c0ef)
 
@@ -20,27 +20,32 @@ Il dit ici qu'il n'a pas réussi à joindre le vps principal.
 
 # Identification
 
-J'ai vérifié si la machine sur laquelle était le cluster était bien en Swarm Manager, sans quoi je ne peux pas rejoindre le cluster.
+Nous avons vérifié si la machine sur laquelle était le cluster était bien en Swarm Manager, sans quoi nous ne pouvons pas rejoindre le cluster.
 
-En effet, le vps que je voulais rejoindre était bien Swarm Manager. Le problème ne résidait pas ici.
+En effet, le vps que nous voulions rejoindre était bien Swarm Manager. Le problème ne résidait pas ici.
 
-J'ai voulu vérifier les connections réseau actives grâce à la commande:
+Nous avons voulu vérifier les connections réseau actives grâce à la commande:
 
 ```netstat -tuln```
 
 ![Capture d'écran 2024-05-12 131742](https://github.com/4lex42/Admin2/assets/147047219/d8fdfe9c-fcf9-43c2-963d-b7e9a98e3136)
 
-J'ai remarqué que il  y avait une connexion tcp en ipv6 sur le  port 2377/tcp qui correspond au port de base de docker swarm mais il n'y a pas de connexion en ipv4 sur ce port alors j'ai voulu vérifier les ports ouverts grâce à la commande:
+Nous avons remarqué que il y avait une connexion tcp en ipv6 sur le port 2377/tcp qui correspond au port de base de docker swarm mais il n'y a pas de connexion en ipv4 sur ce port alors nous avons voulu vérifier les ports ouverts grâce à la commande:
 
 ```sudo iptables -L```
 
 ![Capture d'écran 2024-05-12 124606](https://github.com/4lex42/Admin2/assets/147047219/be0224d9-5bf9-4519-a0ac-2a6fd00519c8)
 
-Après avoir trouvé où devrait être affiché la connexion tcp pour le docker swarm, j'ai trouvé qu'il n'était pas actif et que le firewall n'était donc pas ouvert pour ce port 2377/tcp.
+Nous avons également effectué une capture tshark pour vérifier ls paquets échangés:
+
+
+![image](https://github.com/4lex42/Admin2/assets/147057159/100179bf-0bc2-48cd-83f2-f1c302d57177)
+
+Ces transmissions indiquent qu'il n'y a pas eu de réponse SYN/ACK en retour des tentatives de connexion, ce qui suggère que soit le port 2377 sur l'hôte de destination est fermé ou que le trafic est bloqué par un pare-feu sur cet hôte.
 
 # Résolution / Correction
 
-Après avoir trouvé le problème, j'ai utilisé cette commande: 
+Après avoir trouvé le problème, nous avons utilisé cette commande: 
 
 ```sudo ufw allow 2377/tcp```
 
@@ -51,7 +56,7 @@ Maintenant, le port s'affiche au bon endroit avec la commande:
 
 ![Capture d'écran 2024-05-12 124432](https://github.com/4lex42/Admin2/assets/147047219/496efb37-b97e-4119-b646-6d285017a77c)
 
-De plus, il se connecte désormais au swarm et j'ai pû le confirmer grâce à la commande:
+De plus, il se connecte désormais au swarm et nous avons pu le confirmer grâce à la commande:
 
 ```docker info```
 
