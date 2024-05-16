@@ -47,16 +47,30 @@ voir les infos docker:
 
 ### Gestion des nodes
 
-lister les nodes
+lister les nodes:
 
     docker node ls
+
+Elle est utile dans notre cas pour lister tous les vps ayant rejoint le cluster.
 
 Promouvoir ou rétrograder:
 
     docker node promote <node_id>
     docker node demote <node_id>
 
-Les machines peuvent être worker ou master. Seul la machine hote est assignée en tant que master, les deux autres vps, machines sont assignées en tant que worker.
+Les machines peuvent être worker ou manager. Seul la machine hôte est assignée en tant que master, les deux autres vps, machines sont assignées en tant que worker.
+
+Mettre a jour la configuration:
+
+    docker node update [OPTIONS] <node_id>
+
+Elle est utile pour ajuster les paramètres d'un vps dans le cluster sans devoir le redémarrer.
+
+Voir les taches en cours:
+
+    docker node ps <node_id>
+
+Elle liste toutes les taches en cours sur un vps du cluster
 
 ### Docker Service
 Les services dans docker swarm vont permettre de gérer les conteneurs
