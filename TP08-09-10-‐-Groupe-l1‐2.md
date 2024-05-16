@@ -89,13 +89,9 @@ Nous allons améliorer les performances et la disponibilité de Woodytoys en uti
 ## Docker Stack
 Il nous permet de déployer les applications distribuées sur le cluster swarm. Nous allons utiliser Docker Stack pour déployer Woodytoys.
 
-### Stack Woodytoys
+### Adaptation docker-compose.yml
 Adaptation du fichier docker-compose.yml (supprimer les parties spécifiques à Docker Compose, comme la section "build")
-
-Lancer docker-compose.yml:
-
-    docker stack deploy -c docker-compose.yml <stack>
-
+On a enlevé les "build" dans le docker-compose.yml car la partie "build" dans un fichier docker-compose.yml spécifie les instructions pour construire une image Docker à partir des fichiers sources présents localement. Donc, Docker accède aux fichiers locaux et les utilisent pour construire l'image. Mais dans le cas du Swarm, les fichiers nécessaires pour construire l'image ne sont pas présents sur toutes les machines du cluster. Aussi, chaque machine du cluster exécute plusieurs conteneurs et ils doivent être isolés les uns des autres, ce qui rend difficile l'accès aux fichiers utilisés pour construire l'image. De plus, construire une image sur chaque machine n'est pas nécessaire.
 
 ## Mise en place d'une cache
 Mise en cache "cache aside" en utilisant Redis. Redis est une base de données clé-valeur en mémoire, rapide et efficace pour la mise en cache.
@@ -122,6 +118,12 @@ On définit un network par lequel les conteneurs des différents services pourro
 
     # Récupère la valeur de 'key' (renvoie None si elle n'existe pas/plus)
     value = r.get('key')
+
+## Deployer la stack
+
+dans le répertoire où se trouve le fichier docker-compose.yml:
+
+    docker stack deploy -c docker-compose.yml <stack>
 
 ## CDN
 Un CDN (Content Delivery Network) peut améliorer les performances en distribuant le contenu sur des serveurs géographiquement répartis. Nous allons configurer un CDN pour Woodytoys en utilisant "gcore".
