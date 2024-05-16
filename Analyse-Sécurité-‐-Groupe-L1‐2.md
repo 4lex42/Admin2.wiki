@@ -84,11 +84,17 @@ Le serveur web peut être sujet à des attaques s'il n'est pas protégé, c'est 
 Le service PHP peut être sensible aux failles de sécurité des sessions. En effet, si le service PHP n'est pas suffisamment sécurisé, l'attaquant pourrait voler des identifiants de session.
 
 ## Mail
+### Man In The Middle
+Cette attaque se produit lorsqu'un attaquant intercepte et manipule les communications entre deux parties qui pensent qu'elles communiquent directement entre elles. L'attaquant peut ainsi écouter, modifier ou ajouter des données dans le mail, tout en restant invisible.
+
 ### Spam
 Il existe le spam qui cible la messagerie en envoyant des e-mails frauduleux depuis des serveurs compromis. De ce fait, les risques sont doublés car il y a des spams entrants, qui peuvent par exemple contenir des programmes dangereux, ainsi que les spams sortants, qui peuvent être détectés par les fournisseurs de services Internet et bloquer notre adresse IP afin d'empêcher la diffusion de spam.
 
 ### Spoofing
 Il existe également les attaques de spoofing qui consistent à falsifier les en-têtes d'e-mails pour faire croire qu'ils proviennent d'une source sûre, ce qui est utilisé pour contourner les mesures de sécurité contre et le spam. C'est pourquoi il est important de chiffrer les données des e-mails et de mettre en place des anti-spams.
+
+### Ingénieurie sociale
+L'ingénieurie sociale est une méthode d'attaque où des stratégies de manipulation sont mises en oeuvre afin de tromper la confiance d'un individu. Les attaques ne sont pas basés sur des concepts techniques mais ciblent directement une personne ou un groupe de personnes afin d'obtenir des informations confidentielles.
 
 # Évaluation des risques
 ## Hôte docker
@@ -117,10 +123,18 @@ Il existe également les attaques de spoofing qui consistent à falsifier les en
 |---|--------|-------------|--------|--------|--------------|
 | 1 | Man in the Middle | Moyen | Moyen | Moyen | TLS/SSL et S/MIME |
 | 2 | Spam | Fort | Faible | Moyen | SPF |
-
+| 3 | Ingénieurie sociale | Faible | Fort | Moyen | Formation, sensibilisation |
+| 4 | Spoofing | Moyen | Fort | Fort | DMARC |
 
 # Contre-mesures
 ## hôte Docker
+
+### Sensibilisation des utilisateurs
+Le maillon le plus faible d'un système sécurisé est l'humain.
+Les utilisateurs peuvent être victime d’ingénierie sociale par les attaquants.
+Les attaquants se basent sur des stratégies de manipulation sur des personnes afin d'obtenir des accès ou obtenir des informations confidentielles.
+Apprendre aux personnes à repérer les tentatives de phishing et de signaler les courriers dangereux. Mettre en place des simulations qui imitent des scénarios réels pour évaluer les niveaux de sensibilisation des personnes. Mettre à jour la formation des personnes selon les tendances, nouveautés.
+
 ### Moindre Privilège
 Réduire le privilège des utilisateurs aux services nécessaires afin que les services puisse fonctionner avec seulement les privilèges nécessaires. Cela permet d'éviter qu'un utilisateur compromis permette d'exploiter tout le serveur.
 
