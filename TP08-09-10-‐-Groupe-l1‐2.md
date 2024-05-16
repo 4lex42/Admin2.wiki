@@ -70,7 +70,7 @@ Voir les taches en cours:
 
     docker node ps <node_id>
 
-Elle liste toutes les taches en cours sur un vps du cluster
+Elle liste toutes les services en cours sur un vps du cluster
 
 ### Docker Service
 Les services dans docker swarm vont permettre de gérer les conteneurs
@@ -85,6 +85,12 @@ Créer un service:
 Mise a jour d'un service en cours:
 
     docker service update --image=<nouvelle_image> <service>
+
+Gestion:
+
+Quand on arrête un vps dans le cluster, les services de ce vps sont déployés sur d'autres vps du cluster pour maintenir une haute disponibilité. 
+
+Si un service a un seul replica et qu'on arrête le vps sur lequel il tourne, le service s'arrêtera. 
 
 ### DNS ROUND ROBIN
 Il permet de distribuer la charge entre les différents vps qui ont rejoint le cluster via le token.
