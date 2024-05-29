@@ -121,6 +121,10 @@ On peut en déduire que la première requête a directement interagi avec la bas
 ## CDN
 Un CDN (Content Delivery Network) améliore les performances en distribuant le contenu sur une infrastructure de serveurs répartis géographiquement. Pour optimiser les performances, on a procédé à la configuration d'un CDN en utilisant Gcore. Gcore est une plateforme qui permet d'avoir une interface pour gérer cette configuration.
 
+On ajoute le Ressource Record généré par Gcore dans le fichier de zone:
+
+    cdn.swarm CNAME cl-gld03d7743.gcdn.co.
+
 L'image qui suit montre une vue d'ensemble de la configuration. On voit que le CDN est actif avec le CNAME cdn.swarm.l1-2.ephec-ti.be
 
 ![image](https://github.com/4lex42/Admin2/assets/147057159/cd209312-1c16-46e0-a317-444a994db6b7)
