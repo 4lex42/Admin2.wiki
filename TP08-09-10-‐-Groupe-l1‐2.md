@@ -232,7 +232,7 @@ RabbitMQ: ce service s'occupe de la gestion de la file d'attente des requêtes
 
 process_order: ce service récupère les requêtes depuis la file d'attente et les traite individuellement.
 
-Le code suivant montre comment process_order se connexte à RabbitMQ et traite les commandes:
+Le code suivant montre comment process_order se connecte à RabbitMQ et traite les commandes:
 
     import pika
     import woody
