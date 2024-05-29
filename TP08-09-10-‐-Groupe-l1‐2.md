@@ -138,3 +138,49 @@ Voici une capture de l'analyse des performances:
 ![image](https://github.com/4lex42/Admin2/assets/147057159/522f305b-0a4b-44b8-86bb-a9dd645213d4)
 
 On peut constater avec le temps de chargement que les ressources du site sont optimisées puisqu'elles se chargent très rapidement. Le CDN affecte positivement le chargement des ressources en réduisant la latence et le temps de réponse. Le chargement de la ressource qui est une image est de seulement 38.57 ms.
+
+# TP10
+
+## Microservices
+Une architecture microservices permet d'améliorer la scalabilité et la résilience de notre application. En décomposant l'application en services indépendants, nous pouvons évoluer et nous adapter facilement aux variations de la demande. Nous pouvons également isoler les pannes pour ne pas interrompre la disponibilité.
+
+Nous avons configuré notre serveur pour diriger les requêtes vers différents microservices basés sur les emplacements des API. Voici le fichier de configuration utilisé pour cette implémentation:
+
+    limit_req_zone $binary_remote_addr zone=client_ip_10rs:1m rate=1r/s;
+    limit_req_zone $http_apikey        zone=apikey_200rs:1m   rate=200r/s;
+
+    server {
+      listen 8080;
+
+      location ^~ /api/products/ {
+        proxy_pass http://api-2:5000;
+
+        limit_req zone=client_ip_10rs;
+        limit_req_status 429;
+      }
+
+      location /api {
+        proxy_pass http://api-1:5000;
+      }
+
+      location / {
+        proxy_pass http://front:80;
+
+        # This limit has to stay because it's used to simulate a high traffic situation
+        limit_rate 300k;
+      }
+    }
+
+Nous avons défini des zones de limitation de requêtes pour contrôler le taux de requêtes acceptées par les services, réduisant ainsi les risques de surcharge.
+
+client_ip_10rs: limite à 1 requête par seconde par adresse IP, stockée dans une zone de 1 Mo.
+
+apikey_200rs: limite à 200 requêtes par secondes pour les clés API, stockées dans une zone de 1 Mo.
+
+Les avantages de cette architecture sont qu'elle permet d'avoir une scalabilité horizontale et une haute disponibilité.
+D'une par, en ajoutant plus de répliques de services, nous pouvons facilement évoluer pour gérer des charges de travail plus grandes.
+d'autre part, la redondance des services assure que même en cas de panne d'une réplique, les autres peuvent continuer à traiter les requêtes.
+
+## Message Broker
+
+### RabbitMQ
