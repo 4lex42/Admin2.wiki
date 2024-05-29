@@ -1,7 +1,7 @@
 # TP8
 
 Nous allons renforcer l'infrastructure en utilisant Docker Swarm. Il permettra de simplifier la gestion et la mise à l'échelle des services présent sur le VPS.
-Docker swarm permet d'utiliser plusieurs VPS, machines pour former une seule entité. Cela permet à la charge d'être réparti entre ces machines et ainsi d'offrir une haute dipsonibilité des services.
+Docker swarm permet d'utiliser plusieurs VPS, machines pour former une seule entité. Cela permet à la charge d'être réparti entre ces machines et ainsi d'offrir une haute disponibilité des services.
 
 ## Docker Hub
 
