@@ -6,9 +6,9 @@ Docker swarm permet d'utiliser plusieurs VPS, machines pour former une seule ent
 ## Docker Hub
 
 ### Dockerfile
-Créer un compte sur la plateforme Docker Hub.
+On a créé un compte sur la plateforme Docker Hub afin d'avoir un dépôt pour gérer et stocker les images Docker. On push nos images sur la plateforme Docker Hub afin de pull les images depuis nimporte quel noeud dans le Swarm.
 
-Construire une image docker sur le vps:
+D'abord on a construit une image docker sur le VPS:
 
     FROM nginx:1.25.4
 
@@ -20,130 +20,121 @@ build l'image:
     docker build -t yasw/mon-swarm:1.0.0 .
 
 ### Publier l'image
-se connecter via le vps:
+Pour publier l'image sur son Docker Hub, il faut d'abord se connecter à son compte via le VPS:
 
     docker login
 
-push l'image:
+Ensuite on peut push l'image:
 
     docker push yasw/mon-swarm:1.0.0
 
 ## Docker Swarm
 
 ### initialiser
-Initialiser swarm sur le vps:
+Initialiser Swarm sur le vps:
 
     docker swarm init
 
-ATTENTION: Noter le token renvoyé par la commande car elle servira sur un autre vps pour rejoindre le cluster.
+Remarque importante: On a noté le token renvoyé par la commande car elle servira sur un autre vps pour rejoindre le cluster.
 
-Commande pour rejoindre le cluster
+Sur un autre VPS, on a tapé la commande suivante pour rejoindre le cluster. Le token correspond à celui renvoyé par la commande "docker swarm init".
 
     docker swarm join <token>
 
-voir les infos docker:
+Infos docker:
 
-![image](https://github.com/4lex42/Admin2/assets/147057159/b30febac-e2d7-4a22-a09c-9fe59816828d)
+En tapant la commande "docker info", on peut constater que le Swarm est actif et que le VPS est manager. Il a 1 manager et 3 nodes qui sont les VPS qui ont rejoint le cluster.
+
+![image](https://github.com/4lex42/Admin2/assets/147057159/42f8c1c4-ab4c-4d60-8078-d07283ffd787)
 
 ### Gestion des nodes
 
-lister les nodes:
+On a ajouté 3 nodes dans notre cluster. Ces 3 nodes sont les suivants:
 
-    docker node ls
+![image](https://github.com/4lex42/Admin2/assets/147057159/570cb210-e182-48f5-888d-cdf58e90340e)
 
-Elle est utile dans notre cas pour lister tous les vps ayant rejoint le cluster.
-
-Promouvoir ou rétrograder:
+Commande qui pourrait être intéressante pour promouvoir ou rétrograder:
 
     docker node promote <node_id>
     docker node demote <node_id>
 
-Les machines peuvent être worker ou manager. Seul la machine hôte est assignée en tant que master, les deux autres vps, machines sont assignées en tant que worker.
+Les machines peuvent être worker ou manager. Seul la machine hôte est assignée en tant que manager, les deux autres VPS, sont assignées en tant que worker.
 
-Mettre a jour la configuration:
-
-    docker node update [OPTIONS] <node_id>
-
-Elle est utile pour ajuster les paramètres d'un vps dans le cluster sans devoir le redémarrer.
-
-Voir les taches en cours:
+Une autre commande intéressante pour voir les taches en cours:
 
     docker node ps <node_id>
 
-Elle liste toutes les services en cours sur un vps du cluster
+Elle liste toutes les services en cours sur un VPS du cluster
 
 ### Docker Service
-Les services dans docker swarm vont permettre de gérer les conteneurs
+Les services dans Docker Swarm vont permettre de gérer le déploiement, la scalabilité des conteneurs.
 
-Créer un service:
+Pour créer un service, il faut taper la commande suivante:
 
-    docker service create --name web -p 8080:80 --replicas 2 ywsq/mon-swarm:1.0.0
+    docker service create --name web -p 8080:80 --replicas 3 votre_user/votre_image:version
+
+On a créé un service web avec 3 réplicas afin que chaque nœud puisse héberger le service. Cette configuration permet d'avoir une scalabilité horizontale et une haute disponibilité, car on répartit la charge de travail sur plusieurs répliques.
 
 ![image](https://github.com/4lex42/Admin2/assets/147057159/1370d35e-d468-4954-8a04-5fefff813912)
 
-
-Mise a jour d'un service en cours:
-
-    docker service update --image=<nouvelle_image> <service>
-
-Gestion:
-
-Quand on arrête un vps dans le cluster, les services de ce vps sont déployés sur d'autres vps du cluster pour maintenir une haute disponibilité. 
-
-Si un service a un seul replica et qu'on arrête le vps sur lequel il tourne, le service s'arrêtera. 
+Quand on arrête un VPS dans le cluster, ses services sont redéployés sur d'autres nœuds du cluster afin de maintenir une haute disponibilité. 
+Si un service n'a qu'un seul réplicas et qu'on arrête le VPS sur lequel il est exécuté, le service sera interrompu. 
 
 ### DNS ROUND ROBIN
-Il permet de distribuer la charge entre les différents vps qui ont rejoint le cluster via le token.
-
-Ajouter des Record de type A pour pour le FQDN et ce avec l'ip de chaque vps du cluster.
-exemple:
+On a configuré le DNS Round Robin afin de distribuer la charge entre les différents VPS du cluster. On a ajouté des enregistrements de type A pour le FQDN en associant l'IP de chaque VPS du cluster.
+Voici notre configuration:
 
     swarm        150     IN      A       54.37.10.172
     swarm        150     IN      A       54.37.10.111
     swarm        150     IN      A       54.37.12.14
 
+Chaque requête DNS pour le FQDN "swarm" renverra l'une des adresses IP afin de répartir les connexions de manière égale entre les VPS.
+
 # TP9
 
-Nous allons améliorer les performances et la disponibilité de Woodytoys en utilisant Docker Swarm.
-
-## Docker Stack
-Il nous permet de déployer les applications distribuées sur le cluster swarm. Nous allons utiliser Docker Stack pour déployer Woodytoys.
-
 ### Adaptation docker-compose.yml
-Adaptation du fichier docker-compose.yml (supprimer les parties spécifiques à Docker Compose, comme la section "build")
-On a enlevé les "build" dans le docker-compose.yml car la partie "build" dans un fichier docker-compose.yml spécifie les instructions pour construire une image Docker à partir des fichiers sources présents localement. Donc, Docker accède aux fichiers locaux et les utilisent pour construire l'image. Mais dans le cas du Swarm, les fichiers nécessaires pour construire l'image ne sont pas présents sur toutes les machines du cluster. Aussi, chaque machine du cluster exécute plusieurs conteneurs et ils doivent être isolés les uns des autres, ce qui rend difficile l'accès aux fichiers utilisés pour construire l'image. De plus, construire une image sur chaque machine n'est pas nécessaire.
+On a enlevé les "build" dans le docker-compose.yml car la partie "build" dans un fichier docker-compose.yml spécifie les instructions pour construire une image Docker à partir des fichiers sources présents localement. De base, Docker accède aux fichiers locaux et les utilisent pour construire l'image. Mais dans notre cas, avec Swarm, les fichiers nécessaires pour construire l'image ne sont pas présents sur tous les nœuds du cluster. Aussi, chaque nœuds du cluster exécute plusieurs conteneurs et ils doivent être isolés les uns des autres, ce qui rend difficile l'accès aux fichiers utilisés pour construire l'image. De plus, construire une image sur chaque nœuds n'est pas nécessaire.
+Voici un extrait de configuration dans le ficher docker-compose.yml:
+
+![image](https://github.com/4lex42/Admin2/assets/147057159/1cbb3179-06b4-46d0-bf28-d2a700f34a2d)
+
 
 ## Mise en place d'une cache
-Mise en cache "cache aside" en utilisant Redis. Redis est une base de données clé-valeur en mémoire, rapide et efficace pour la mise en cache.
+On a utilisé Redis qui est une base de données clé-valeur en mémoire, rapide et efficace pour la mise en cache. Cela permet d'alléger la charge et les requêtes vers la base de données. En utilisant Redis avec le modèle cache aside, lorsqu'une requête est envoyée, le système vérifie d'abord si la donnée se trouve dans la cache. Si c'est la cas, la donnée est retournée à l'application sans devoir passer par la base de données.
 
 ### Ajout du service Redis dans docker-compose.yml :
 
+Dans le fichier docker-compose.yml, on a ajouté la configuration suivante:
+
     redis:
-    image: redis
-    ports:
-      - "6379:6379"
-    networks:
-      - woodytoys_network
+    image: redis:alpine
 
-On définit un network par lequel les conteneurs des différents services pourront se parler via ce réseau mais ils seront isolés du reste du réseau de l'hôte.
+L'image "redis:alpine" est l'image standard de redis disponible sur Docker Hub.
 
-### Adaptation du fichier de code backend de Woodytoys (main.py) pour utiliser Redis comme cache:
+Voici une capture qui montre le temps de réponse d'une requête:
+![image](https://github.com/4lex42/Admin2/assets/147057159/3735450d-2d5c-40cb-9cb8-de12153b2705)
 
-    import redis
+On peut voir que le temps de réponse de la première requête est de 15 secondes, ce qui est plutôt long. La deuxième requête affiche un temps de réponse beaucoup plus court.
+On peut en déduire que la première requête a directement interagi avec la base de données au vu du temps de réponse. Ensuite, on peut constater que le temps de réponse plus court correspond à l'interaction avec le cache. En conservant en cache les données, les données fréquentes sont à portée de l'application et évite de solliciter la base de données.
 
-    r = redis.Redis(host='redis', port=6379, db=0)
-
-    # Enregistre la value 'value' dans la clé 'key' pour une durée de 60 secondes
-    r.setex('key', 60, 'value')
-
-    # Récupère la valeur de 'key' (renvoie None si elle n'existe pas/plus)
-    value = r.get('key')
-
-## Deployer la stack
-
-dans le répertoire où se trouve le fichier docker-compose.yml:
-
-    docker stack deploy -c docker-compose.yml <stack>
 
 ## CDN
-Un CDN (Content Delivery Network) peut améliorer les performances en distribuant le contenu sur des serveurs géographiquement répartis. Nous allons configurer un CDN pour Woodytoys en utilisant "gcore".
+Un CDN (Content Delivery Network) améliore les performances en distribuant le contenu sur une infrastructure de serveurs répartis géographiquement. Pour optimiser les performances, on a procédé à la configuration d'un CDN en utilisant Gcore. Gcore est une plateforme qui permet d'avoir une interface pour gérer cette configuration.
+
+L'image qui suit montre une vue d'ensemble de la configuration. On voit que le CDN est actif avec le CNAME cdn.swarm.l1-2.ephec-ti.be
+
+![image](https://github.com/4lex42/Admin2/assets/147057159/cd209312-1c16-46e0-a317-444a994db6b7)
+
+
+
+![image](https://github.com/4lex42/Admin2/assets/147057159/e8e19f8a-2497-49cb-8cd6-9b38894181a7)
+
+Ci-dessous, on peut voir la configuration du CDN qui utilise 3 serveurs pour fournir du contenu. Tous les serveurs sont actifs et peuvent donc être utilisés pour distribuer le contenu.
+
+![image](https://github.com/4lex42/Admin2/assets/147057159/125b91fc-feaf-4f4e-8e4b-462997408021)
+
+Voici une capture de l'analyse des performances:
+
+![image](https://github.com/4lex42/Admin2/assets/147057159/522f305b-0a4b-44b8-86bb-a9dd645213d4)
+
+On peut constater avec le temps de chargement que les ressources du site sont optimisées puisqu'elles se chargent très rapidement. Le CDN affecte positivement le chargement des ressources en réduisant la latence et le temps de réponse. Le chargement de la ressource qui est une image est de seulement 38.57 ms.
