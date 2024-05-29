@@ -67,7 +67,7 @@ Une autre commande intéressante pour voir les taches en cours:
 Elle liste toutes les services en cours sur un VPS du cluster
 
 ### Docker Service
-Les services dans Docker Swarm vont permettre de gérer le déploiement, la scalabilité des conteneurs.
+Les services dans Docker Swarm vont permettrent de gérer le déploiement, la scalabilité des conteneurs.
 
 Pour créer un service, il faut taper la commande suivante:
 
