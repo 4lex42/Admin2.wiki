@@ -80,6 +80,11 @@ On a créé un service web avec 3 réplicas afin que chaque nœud puisse héberg
 Quand on arrête un VPS dans le cluster, ses services sont redéployés sur d'autres nœuds du cluster afin de maintenir une haute disponibilité. 
 Si un service n'a qu'un seul réplicas et qu'on arrête le VPS sur lequel il est exécuté, le service sera interrompu. 
 
+Pour ajouter des répliques à un service, on peut également ajouter cela dans le fichier docker compose:
+
+    deploy:
+        replicas: 3
+
 ### DNS ROUND ROBIN
 On a configuré le DNS Round Robin afin de distribuer la charge entre les différents VPS du cluster. On a ajouté des enregistrements de type A pour le FQDN en associant l'IP de chaque VPS du cluster.
 Voici notre configuration:
@@ -142,6 +147,29 @@ Voici une capture de l'analyse des performances:
 ![image](https://github.com/4lex42/Admin2/assets/147057159/522f305b-0a4b-44b8-86bb-a9dd645213d4)
 
 On peut constater avec le temps de chargement que les ressources du site sont optimisées puisqu'elles se chargent très rapidement. Le CDN affecte positivement le chargement des ressources en réduisant la latence et le temps de réponse. Le chargement de la ressource qui est une image est de seulement 38.57 ms.
+
+
+## DATABASE
+
+Une des solutions pour résoudre les problèmes de la base de données est la réplication de base de données. La réplication consiste à copier les données d'une base de données vers une ou plusieurs bases de données secondaires. Cela peut être configuré de manière synchrone ou asynchrone.
+
+### Observation
+
+La réplication permet de distribuer les charges de travail sur plusieurs bases de données, réduisant ainsi la charge sur la base de donnée primaire, ce qui améliore la disponibilité.
+
+### Avantage
+
+- Amélioration des performances: en distribuant les requêtes, on réduit la charge sur la base de données primaire, ce qui permet de mieux gérer les forts trafic.
+
+### Inconvénient
+
+- Complexité: la mise en place et la gestion de la réplication ajoute de la complexité à l'infrastructure. Il faut s'assurer que les données restent synchronisées et gérer les conflits potentiels en cas de réplication asynchrone.
+
+### Particularité
+
+- Résilience: en cas de panne de la base de données primaire, une base de données secondaire peut être promue en tant que nouvelle base de données primaire. Ce qui permet d'améliorer la disponibilité.
+
+La réplication de base de données est une solution qui peut être efficace pour améliorer les performances mais elle nécessite une gestion et une maintenance supplémentaire pour assurer une synchronisation et une intégrité des données.
 
 # TP10
 
