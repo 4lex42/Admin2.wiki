@@ -171,16 +171,115 @@ Nous avons configuré notre serveur pour diriger les requêtes vers différents 
       }
     }
 
+Gestion des routes:
+
+- Les requêtes à l'API /api/products/ sont dirigées vers le service api-2 sur le port 5000.
+
+- Les requêtes à l'API /api sont dirigées vers le service api-1 sur le port 5000.
+
+- Les requêtes vers la racine / sont dirigés vers le service front sur le port 80.
+
 Nous avons défini des zones de limitation de requêtes pour contrôler le taux de requêtes acceptées par les services, réduisant ainsi les risques de surcharge.
 
-client_ip_10rs: limite à 1 requête par seconde par adresse IP, stockée dans une zone de 1 Mo.
+- client_ip_10rs: limite à 1 requête par seconde par adresse IP, stockée dans une zone de 1 Mo.
 
-apikey_200rs: limite à 200 requêtes par secondes pour les clés API, stockées dans une zone de 1 Mo.
+- apikey_200rs: limite à 200 requêtes par secondes pour les clés API, stockées dans une zone de 1 Mo.
 
 Les avantages de cette architecture sont qu'elle permet d'avoir une scalabilité horizontale et une haute disponibilité.
 D'une par, en ajoutant plus de répliques de services, nous pouvons facilement évoluer pour gérer des charges de travail plus grandes.
 d'autre part, la redondance des services assure que même en cas de panne d'une réplique, les autres peuvent continuer à traiter les requêtes.
 
-## Message Broker
+## Communication asynchrone
+
+Nous avons mis en place une communication asynchrone en utilisant RabbitMQ pour améliorer les performances de notre architecture. La communication asynchrone permet de découpler les services, ce qui permet d'éviter qu'une demande bloque un service en attendant une réponse. Cela permet de traiter indépendamment les messages et ils peuvent être renvoyés en cas d'échec. RabbitMQ en tant que message Broker permet de gérer les files d'attentes et de garantir à ce que les données ne soient jamais perdues même en cas de panne.
 
 ### RabbitMQ
+Pour rajouter des requêtes à une file d'attente, nous avons intégré dans notre API le fait que la route se connecte à RabbitMQ et envoie la requête dans la file d'attente. Deux microservices sont reponsables de la gestion des requêtes:
+
+RabbitMQ: ce service s'occupe de la gestion de la file d'attente des requêtes
+
+process_order: ce service récupère les requêtes depuis la file d'attente et les traite individuellement.
+
+Le code suivant montre comment process_order se connexte à RabbitMQ et traite les commandes:
+
+    import pika
+    import woody
+    import time
+
+
+    def process_order():
+        connection = pika.BlockingConnection(pika.ConnectionParameters(host='rabbitmq'))
+        channel = connection.channel()
+
+        channel.queue_declare(queue='order_processing')
+
+        def callback(ch, method, properties, body):
+            order_id, order = body.decode().split(',')
+            status = woody.make_heavy_validation(order)
+            woody.save_order(order_id, status, order)
+
+        channel.basic_consume(queue='order_processing', on_message_callback=callback, auto_ack=True)
+
+       print("Waiting for orders...")
+        channel.start_consuming()
+
+    def check_rabbitmq_availability():
+        while True:
+            try:
+                connection = pika.BlockingConnection(pika.ConnectionParameters(host='rabbitmq'))
+                connection.close()
+                print("RabbitMQ is ready!")
+                return True
+            except pika.exceptions.AMQPConnectionError:
+                print("RabbitMQ is not ready yet. Retrying in 5 seconds...")
+                time.sleep(5)
+
+    if __name__ == "__main__":
+        if check_rabbitmq_availability():
+            process_order()
+
+Les bénéfices de RabbitMQ pour la communication asynchrone sont les suivants:
+
+- indépendance des services: la communication asychrone réduit les indépendances directes entre les services. Cela facilite leur gestion et leur évolution.
+
+- Amélioration de la résilience: les messages peuvent être mis en attente et réésayés en cas d'échec, augmentant la tolérence aux pannes.
+
+- Meilleure scalabilité: chaque service peut être mis à l'échelle individuellement en fonction de sa charge, permettant une gestion plus efficace des ressources.
+
+- Fiabilité: il assure que les messages ne soient jamais perdus même en cas de problèmes techniques.
+
+## API Gateway
+
+Pour garantir la performance et la stabilité de notre application nous avons implémenté le rate limiting sur notre API Gateway. Cette méthode permet de contrôler le nombre de requêtes que chaque utilisateur peut envoyer dans un intervalle de temps. Cela permet de réduire le risque de surcharge et de DDOS. Nous utilisons des zones de limitations configurées sur le fichier default.conf de Nginx. Par exemple, les requêtes provenant de la même adresse IP sont limitées à 1 requête par seconde tandis que celles utilisant une clé API spécifique sont limitées à 200 requêtes par seconde. Cette configuration aide à maintenir un service stable, surtout en période de trafic.
+Voici le fichier default.conf:
+
+    limit_req_zone $binary_remote_addr zone=client_ip_10rs:1m rate=1r/s;
+    limit_req_zone $http_apikey        zone=apikey_200rs:1m   rate=200r/s;
+
+    server {
+      listen 8080;
+
+      location ^~ /api/products/ {
+        proxy_pass http://api-2:5000;
+
+        limit_req zone=client_ip_10rs;
+        limit_req_status 429;
+      }
+
+      location /api {
+        proxy_pass http://api-1:5000;
+      }
+
+      location / {
+        proxy_pass http://front:80;
+
+        # This limit has to stay because it's used to simulate a high traffic situation
+        limit_rate 300k;
+      }
+    }
+
+- client_ip_10rs: limite à 1 requête par seconde par adresse IP, stockée dans une zone de 1 Mo.
+
+- apikey_200rs: limite à 200 requêtes par secondes pour les clés API, stockées dans une zone de 1 Mo.
+
+En mettant en place ce mécanisme de rate limiting, nous protégeons notre infrastructure contre les excès de sollicitation, assurant une disponibilité continue des services.
