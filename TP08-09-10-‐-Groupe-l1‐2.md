@@ -315,3 +315,17 @@ Voici le fichier default.conf:
 - apikey_200rs: limite à 200 requêtes par secondes pour les clés API, stockées dans une zone de 1 Mo.
 
 En mettant en place ce mécanisme de rate limiting, nous protégeons notre infrastructure contre les excès de sollicitation, assurant une disponibilité continue des services.
+
+
+
+# Commandes
+
+    docker service ls
+
+    docker ps
+
+    docker info
+
+    docker node ls
+
+    docker stack ls
